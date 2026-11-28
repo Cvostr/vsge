@@ -3,7 +3,7 @@
 #include "ApplicationLayer.hpp"
 #include "Window.hpp"
 #include <string>
-#include <mpi/Os/Mutex.hpp>
+#include <mutex>
 #include "Core/Threading/AsyncWorker.hpp"
 #include <typeinfo>
 
@@ -41,8 +41,8 @@ namespace VSGE {
 		//registered application layers list
 		tApplicationLayerList _layers;
 		//Events, created (usually) from other thread
-		std::vector<IEvent*> _queuedEvents;
-		Mpi::Mutex* _queuedEventsMutex;
+		std::queue<IEvent*> _queuedEvents;
+		std::mutex _queuedEventsMutex;
 
 		Window* _window;
 		IRenderer* _renderer;

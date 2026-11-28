@@ -14,8 +14,7 @@ Application::Application(ApplicationCreateInfo descr) :
 	_running(false),
 	_window(new Window()),
 	_renderer(nullptr),
-	_description(descr),
-	_queuedEventsMutex(new Mpi::Mutex())
+	_description(descr)
 {
 	_this = this;
 }
@@ -31,20 +30,23 @@ const GraphicsApi Application::GetGraphicsApi() const {
 
 Application::~Application() {
 	SAFE_RELEASE(_window)
-	SAFE_RELEASE(_queuedEventsMutex)
 }
 
-void Application::OnUpdate() {
+void Application::OnUpdate() 
+{
 	TimePerf::Get()->Tick();
-	_queuedEventsMutex->lock();
-	for (uint32 event_i = 0; event_i < _queuedEvents.size(); event_i ++) {
-		IEvent* event_ptr = _queuedEvents[0];
-		OnEvent(*(event_ptr));
-		auto iterator = std::remove(_queuedEvents.begin(), _queuedEvents.end(), event_ptr);
-		_queuedEvents.erase(iterator, _queuedEvents.end());
-		delete event_ptr;
+
+	{
+		std::lock_guard<std::mutex> lock(_queuedEventsMutex);
+		while (!_queuedEvents.empty())
+		{
+			IEvent* event_ptr = _queuedEvents.front();
+			_queuedEvents.pop();
+
+			OnEvent(*(event_ptr));
+			delete event_ptr;
+		}
 	}
-	_queuedEventsMutex->unlock();
 
 	for (auto Layer : _layers) {
 		Layer->OnUpdate();
@@ -59,10 +61,10 @@ void Application::OnEvent(const IEvent& event) {
 	}
 }
 
-void Application::QueueEvent(const IEvent* event) {
-	_queuedEventsMutex->lock();
-	_queuedEvents.push_back((IEvent*)event);
-	_queuedEventsMutex->unlock();
+void Application::QueueEvent(const IEvent* event) 
+{
+	std::lock_guard<std::mutex> lock(_queuedEventsMutex);
+	_queuedEvents.push((IEvent*)event);
 }
 
 void Application::Run() {
