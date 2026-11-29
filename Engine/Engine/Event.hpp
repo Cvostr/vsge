@@ -26,6 +26,7 @@ namespace VSGE {
 
 		EventSceneLoaded,
 		EventSceneLoadBegin,
+		EventSceneLoadFailed,
 		EventSceneModified,
 
 		EventScriptCompilationBegin,

@@ -123,6 +123,9 @@ void SceneLayer::LoadSceneAsync(SceneResource* resource, uint32 index, bool runO
 		catch (const std::exception& ex) {
 			Logger::Log(LogType::LOG_TYPE_ERROR) << "Error loading scene: " << ex.what() << "\n";
 			delete newScene;
+
+			SceneLoadFailedEvent* failedEvent = new SceneLoadFailedEvent();
+			Application::Get()->QueueEvent(failedEvent);
 		}
 
 		// Clean up

@@ -29,6 +29,12 @@ namespace VSGE {
 		SceneLoadBeginEvent() {}
 	};
 
+	class SceneLoadFailedEvent : public IEvent {
+	public:
+		EVENT_CLASS_TYPE(EventType::EventSceneLoadFailed)
+		SceneLoadFailedEvent() {}
+	};
+
 	class OnSceneModifiedEvent : public IEvent {
 	public:
 		EVENT_CLASS_TYPE(EventType::EventSceneModified)

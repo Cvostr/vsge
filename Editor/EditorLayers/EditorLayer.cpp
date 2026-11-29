@@ -5,6 +5,7 @@
 #include <filesystem>
 #include "ImGuiLayer.hpp"
 #include <Core/VarTypes/String.hpp>
+#include <mpi/Desktop/Dialog.hpp>
 
 #include "../Windows/SceneWindow.hpp"
 #include "../Windows/InspectorWindow.hpp"
@@ -223,6 +224,7 @@ void EditorLayer::OnEvent(const VSGE::IEvent& event)
 	DispatchEvent<VSGE::ScriptCompilationBeginEvent>(event, EVENT_FUNC(EditorLayer::OnScriptBeginEvent));
 	DispatchEvent<VSGE::SceneLoadBeginEvent>(event, EVENT_FUNC(EditorLayer::OnSceneLoadBeginEvent));
 	DispatchEvent<VSGE::SceneLoadedEvent>(event, EVENT_FUNC(EditorLayer::OnSceneLoadedEvent));
+	DispatchEvent<VSGE::SceneLoadFailedEvent>(event, EVENT_FUNC(EditorLayer::OnSceneLoadFailEvent));
 	DispatchEvent<VSGE::EventSceneViewResized>(event, EVENT_FUNC(EditorLayer::OnSceneViewResizedEvent));
 }
 
@@ -609,4 +611,14 @@ void EditorLayer::OnSceneLoadBeginEvent(const VSGE::SceneLoadBeginEvent& slbe) {
 void EditorLayer::OnSceneLoadedEvent(const VSGE::SceneLoadedEvent& sle) {
 	ImGuiLayer::Get()->GetHoldOnWindow()->Hide();
 	Application::Get()->GetRenderer()->QueueSkyProbeUpdate();
+}
+
+void EditorLayer::OnSceneLoadFailEvent(const VSGE::SceneLoadFailedEvent& sle) {
+	ImGuiLayer::Get()->GetHoldOnWindow()->Hide();
+
+	Mpi::MessageDialogDesc desc;
+	desc.dialogTitle = "Error opening scene!";
+	desc.dialogMessage = "Scene contain errors or corrupted!\nSee console for exact error";
+	desc.dialogType = Mpi::MESSAGE_DIALOG_TYPE_ERROR;
+	Mpi::Dialog::MessageDialog(desc);
 }

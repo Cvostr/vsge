@@ -85,6 +85,7 @@ namespace VSGEditor {
 		void OnScriptCompiledEvent(const VSGE::ScriptCompilationDoneEvent& scde);
 		void OnSceneLoadBeginEvent(const VSGE::SceneLoadBeginEvent& slbe);
 		void OnSceneLoadedEvent(const VSGE::SceneLoadedEvent& sle);
+		void OnSceneLoadFailEvent(const VSGE::SceneLoadFailedEvent& sle);
 		void OnSceneViewResizedEvent(const VSGE::EventSceneViewResized& svr);
 	};
 }
