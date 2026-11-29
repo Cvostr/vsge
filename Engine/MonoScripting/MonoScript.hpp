@@ -26,6 +26,7 @@ namespace VSGE {
 		MonoMethodDesc* GetMethodDesc(const std::string& method);
 		MonoMethod* GetMethod(const std::string& method);
 		MonoObject* CallMethod(MonoMethod* method_desc, void** params);
+		MonoObject* CallMethod(MonoMethod* method_desc, void** args, MonoObject** exception);
 	public:
 
 		MonoScriptInstance();

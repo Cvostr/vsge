@@ -36,8 +36,39 @@ MonoMethod* MonoScriptInstance::GetMethod(const std::string& method) {
     return blob->GetMethodByDescription(desc);
 }
 
-MonoObject* MonoScriptInstance::CallMethod(MonoMethod* method_desc, void** args){
-    MonoObject* result = mono_runtime_invoke(method_desc, _mono_class_instance, args, nullptr);
+MonoObject* MonoScriptInstance::CallMethod(MonoMethod* method_desc, void** args)
+{
+    MonoObject* exception = nullptr;
+    MonoObject* result = CallMethod(method_desc, args, &exception);
+
+    if (exception != nullptr) 
+    {
+        // Invoke ToString() on the exception object to get the full error + stack trace
+        MonoString* strObject = mono_object_to_string(exception, nullptr);
+        if (strObject != nullptr)
+        {
+            char* exc_str = mono_string_to_utf8((MonoString*) strObject);
+            std::string excStr = std::string(exc_str);
+            mono_free(exc_str);
+
+            Logger::Log(LogType::LOG_TYPE_ERROR) << "Exception in script " << _class_name << "\n" 
+                << excStr << "\n";
+            
+            // TODO: Decide, should we interrupt scene execution?
+            //throw std::runtime_error(excStr);
+
+            return nullptr;
+        }
+
+        return nullptr;
+    }
+
+    return result;
+}
+
+MonoObject* MonoScriptInstance::CallMethod(MonoMethod* method_desc, void** args, MonoObject** exception)
+{
+    MonoObject* result = mono_runtime_invoke(method_desc, _mono_class_instance, args, exception);
     return result;
 }
 
