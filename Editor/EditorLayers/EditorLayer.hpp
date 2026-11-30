@@ -31,15 +31,17 @@ namespace VSGEditor {
 		struct {
 			float cam_yaw;
 			float cam_pitch;
-		}CameraState;
+		} CameraState;
 
 		std::string _openedSceneFile;
 		VSGE::Entity* _pickedEntity;
 		int _transformMode;
+		bool _scriptsCompilationQueuedAfterStop;
 		EditorCameraMode _camera_mode;
 		Project _project;
 
 		bool GetPickingRay(VSGE::Ray& result);
+		void RecompileScripts();
 	public:
 
 		EditorLayer();
@@ -50,6 +52,8 @@ namespace VSGEditor {
 		}
 
 		VSGE::Camera* GetCamera();
+
+		void RecompileScriptsAfterStop();
 
 		const std::string& GetOpenedSceneFile();
 		void SetOpenedSceneFile(const std::string& path);

@@ -1,5 +1,6 @@
 #include <Engine/Application.hpp>
 #include "EditorLayers/EditorLayer.hpp"
+#include "EditorLayers/EditorSettingsLayer.hpp"
 #include "EditorLayers/ImGuiLayer.hpp"
 #include <Physics/PhysicsLayer.hpp>
 #include <Scene/SceneLayer.hpp>
@@ -55,6 +56,7 @@ Application* VSGEMain(int argc, char* argv[]) {
 	app->SetRenderer(renderer);
 
 	app->AddLayer(new EditorLayer);
+	app->AddLayer(new EditorSettingsLayer);
 	app->AddLayer(new ImGuiLayer);
 	app->AddLayer(phys_layer);
 	app->AddLayer(new ResourceLayer);

@@ -4,6 +4,7 @@
 #include <Core/Time.hpp>
 #include <filesystem>
 #include "ImGuiLayer.hpp"
+#include "EditorSceneLayer.hpp"
 #include <Core/VarTypes/String.hpp>
 #include <mpi/Desktop/Dialog.hpp>
 
@@ -58,6 +59,7 @@ EditorLayer::EditorLayer()
 	_pickedEntity = nullptr;
 	_transformMode = 7;
 	_camera_mode = EDITOR_CAMERA_MODE_EDIT_CAMERA;
+	_scriptsCompilationQueuedAfterStop = false;
 
 	_terrain_editor = new TerrainThreadedEditor;
 	_terrain_editor->Run();
@@ -287,6 +289,31 @@ void EditorLayer::OnMouseScroll(const VSGE::EventMouseScrolled& scroll) {
 	}
 }
 
+void EditorLayer::RecompileScriptsAfterStop()
+{
+	if (_scriptsCompilationQueuedAfterStop) {
+		MonoScriptStorage::Get()->Compile();
+		_scriptsCompilationQueuedAfterStop = false;
+	}
+}
+
+void EditorLayer::RecompileScripts()
+{
+	VSGE::SceneLayer* sceneLayer = VSGE::SceneLayer::Get();
+	if (!sceneLayer->IsSceneRunning())
+	{
+		// If scene not running, we can reload domain and recompile all scripts
+		MonoScriptStorage::Get()->Compile();
+	}
+	else
+	{
+		// if scene IS running, we can't reload domain and compile scripts right now
+		// We can do it after scene playing stopped
+		_scriptsCompilationQueuedAfterStop = true;
+		Logger::Log(LogType::LOG_TYPE_DEBUG) << "Scripts recompilation queued after scene stop\n";
+	}
+}
+
 bool EditorLayer::GetPickingRay(VSGE::Ray& result) {
 	Vec2i cursor_pos = Input::Get()->GetMouseCursorPos();
 	int32 cursorx = cursor_pos.x;
@@ -419,6 +446,7 @@ void EditorLayer::OnKeyUp(const VSGE::EventKeyButtonUp& kbd) {
 
 void EditorLayer::OnKeyDown(const VSGE::EventKeyButtonDown& kbd) {
 	ImGuiLayer* imgui = ImGuiLayer::Get();
+	EditorSceneLayer* editorSceneLayer = EditorSceneLayer::Get();
 	TimePerf* time = TimePerf::Get();
 
 	switch (kbd.GetKeyCode()) {
@@ -428,10 +456,10 @@ void EditorLayer::OnKeyDown(const VSGE::EventKeyButtonDown& kbd) {
 				imgui->GetWindow<FileBrowserWindow>()->cd_up();
 		break;
 	case KEY_CODE_F5:
-		imgui->GetWindow<ToolbarWindow>()->PlayScene();
+		editorSceneLayer->PlayScene();
 		break;
 	case KEY_CODE_F6:
-		imgui->GetWindow<ToolbarWindow>()->PauseScene();
+		editorSceneLayer->PauseScene();
 		break;
 	case KEY_CODE_DELETE:
 		if (_pickedEntity != nullptr) {
@@ -472,12 +500,13 @@ void EditorLayer::OnSceneViewResizedEvent(const VSGE::EventSceneViewResized& svr
 void EditorLayer::fileEvent(const FilesystemEvent& event) 
 {
 	ImGuiLayer::Get()->GetWindow<FileBrowserWindow>()->UpdateDirectoryContent();
+
 	Mpi::FilesystemWatcherEvent fwe = event.getFilesystemWatcherEvent();
 	std::string fileAbsPath = fwe.getFile().getAbsolutePath();
 
 	if (fwe.getAction() == FILESYSTEM_ACTION_MODIFY) {
 		if (MonoScriptStorage::Get()->GetScriptWithFilePath(fileAbsPath))
-			MonoScriptStorage::Get()->Compile();
+			RecompileScripts();
 	}
 	if (fwe.getAction() == FILESYSTEM_ACTION_CREATE) 
 	{
@@ -487,9 +516,9 @@ void EditorLayer::fileEvent(const FilesystemEvent& event)
 		std::string fileExt = fwe.getFile().getExtension();
 		if (fileExt == "cs") 
 		{
-			// If it is a C# script, register it in MonoScriptStorage and recompile all
+			// If it is a C# script, register it in MonoScriptStorage
 			MonoScriptStorage::Get()->AddScript(fileAbsPath);
-			MonoScriptStorage::Get()->Compile();
+			RecompileScripts();
 		}
 	}
 	if (fwe.getAction() == FILESYSTEM_ACTION_DELETE) 
@@ -510,7 +539,7 @@ void EditorLayer::fileEvent(const FilesystemEvent& event)
 		else {
 			if (fwe.getFile().getExtension() == "cs") {
 				MonoScriptStorage::Get()->RemoveScript(fileAbsPath);
-				MonoScriptStorage::Get()->Compile();
+				RecompileScripts();
 			}
 		}
 	}
@@ -526,13 +555,13 @@ void EditorLayer::fileEvent(const FilesystemEvent& event)
 		if (oldNameIsRegisteredScript && newNameIsScript)
 		{
 			MonoScriptStorage::Get()->RenameScript(oldFileAbsPath, fwe.getFile().getAbsolutePath());
-			MonoScriptStorage::Get()->Compile();
+			RecompileScripts();
 		} 
 		else if (newNameIsScript) 
 		{
 			// we added new script by renaming old file
 			MonoScriptStorage::Get()->AddScript(fileAbsPath);
-			MonoScriptStorage::Get()->Compile();
+			RecompileScripts();
 		}
 		// TODO: handle script rename-removal
 

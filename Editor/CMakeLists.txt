@@ -13,6 +13,7 @@ set(SRC_FILES
                 Base/ProjectSettings.cpp
                 Base/CSProjGenerator.cpp
                 EditorLayers/EditorLayer.cpp
+                EditorLayers/EditorSceneLayer.cpp
                 EditorLayers/EditorSettingsLayer.cpp
                 EditorLayers/ImGuiLayer.cpp
                 InspectorInterfaces/MaterialEditor.cpp
@@ -77,6 +78,7 @@ set(HEADER_FILES   Base/Events.hpp
                     Base/ProjectSettings.hpp
                     
                     EditorLayers/EditorLayer.hpp
+                    EditorLayers/EditorSceneLayer.hpp
                     EditorLayers/EditorSettingsLayer.hpp
                     EditorLayers/ImGuiLayer.hpp
                     
