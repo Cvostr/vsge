@@ -22,7 +22,7 @@ UiLayer::UiLayer() {
 }
 UiLayer::~UiLayer() {
 	SAFE_RELEASE(_root);
-	SAFE_RELEASE_ARR(_render_list)
+	SAFE_RELEASE(_render_list)
 }
 
 void UiLayer::OnAttach() {

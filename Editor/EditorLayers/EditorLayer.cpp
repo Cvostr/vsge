@@ -63,13 +63,15 @@ EditorLayer::EditorLayer()
 
 	_terrain_editor = new TerrainThreadedEditor;
 	_terrain_editor->Run();
+
+	mResourcesWatcher = nullptr;
 }
 
 EditorLayer::~EditorLayer() 
 {
 	delete _terrain_editor;
 	delete mEditorCamera;
-	delete mResourcesWatcher;
+	SAFE_RELEASE(mResourcesWatcher)
 }
 
 void EditorLayer::OnAttach() {

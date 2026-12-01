@@ -11,6 +11,7 @@ MonoScriptBlob::MonoScriptBlob() :
 {
 
 }
+
 MonoScriptBlob::~MonoScriptBlob() {
 	ClearDescs();
 }
@@ -21,6 +22,7 @@ void MonoScriptBlob::ClearDescs() {
 	}
 	m_class_descs.clear();
 }
+
 
 void MonoScriptBlob::Release() {
 	if (m_assembly) {
@@ -37,6 +39,7 @@ void MonoScriptBlob::Release() {
 MonoAssembly* MonoScriptBlob::GetAssembly() {
 	return m_assembly;
 }
+
 MonoImage* MonoScriptBlob::GetImage() {
 	return m_image;
 }
@@ -69,7 +72,7 @@ int MonoScriptBlob::LoadFromFile(const std::string& path)
 
 	BuildMonoClassDescsList();
 	
-	return 1;
+	return 0;
 }
 
 MonoMethod* MonoScriptBlob::GetMethodByDescription(MonoMethodDesc* method_desc) 
@@ -97,7 +100,7 @@ void MonoScriptBlob::BuildMonoClassDescsList() {
 		const char* name_space = mono_metadata_string_heap(m_image, cols[MONO_TYPEDEF_NAMESPACE]);
 		_class = mono_class_from_name(m_image, name_space, name);
 		
-		if(_class == nullptr) {
+		if (_class == nullptr) {
 			Logger::Log(LogType::LOG_TYPE_ERROR) << "Error processing compiled Mono DLL. Class with name " << name << " is NULL\n";
 			Logger::Log(LogType::LOG_TYPE_ERROR) << "Perhaps, api.dll is missing\n";
 			continue;

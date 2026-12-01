@@ -11,6 +11,8 @@ namespace VSGE {
 		virtual void OnUpdate() = 0;
 
 		virtual void OnEvent(const IEvent& event) {}
+
+		virtual ~IApplicationLayer() = default;
 	};
 
 	typedef std::vector<IApplicationLayer*> tApplicationLayerList;

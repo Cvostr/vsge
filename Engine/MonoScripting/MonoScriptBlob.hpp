@@ -29,9 +29,11 @@ namespace VSGE {
 
 		void Release();
 
-		//0 - success
-		//1 - assembly load failed
-		//2 - image load failed
+		/// <summary>
+		/// Initialize this blob from .dll C# file
+		/// </summary>
+		/// <param name="path">filepath to .dll in filesystem</param>
+		/// <returns>0 - success, 1 - assembly load failed, 2 - image load failed</returns>
 		int LoadFromFile(const std::string& path);
 		MonoMethod* GetMethodByDescription(MonoMethodDesc* method_desc);
 		void BuildMonoClassDescsList();
