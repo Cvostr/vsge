@@ -12,9 +12,6 @@
 namespace VSGE {
 	class PhysicsLayer : public IApplicationLayer {
 	private:
-		btDefaultCollisionConfiguration* _collision_configuration;
-		btGhostPairCallback* _ghost_callback;
-
 		static PhysicsLayer* _this;
 
 		std::vector<PhysicsWorld*> _worlds;
@@ -30,9 +27,6 @@ namespace VSGE {
 		void OnAttach();
 		void OnUpdate();
 		void OnDetach();
-
-		btDefaultCollisionConfiguration* GetCollisionConfiguration();
-		btGhostPairCallback* GetGhostPairCallback();
 
 		void AddWorld(PhysicsWorld* world);
 		void RemoveWorld(PhysicsWorld* world);

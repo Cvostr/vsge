@@ -16,16 +16,10 @@ PhysicsLayer* PhysicsLayer::_this = nullptr;
 PhysicsLayer::PhysicsLayer() {
     _this = this;
 
-	_collision_configuration = new btSoftBodyRigidBodyCollisionConfiguration();
-    _ghost_callback = new btGhostPairCallback();
-
     Logger::Log() << "Physics initialized\n";
 }
 
 PhysicsLayer::~PhysicsLayer() {
-    SAFE_RELEASE(_ghost_callback);
-    SAFE_RELEASE(_collision_configuration);
-
     for (auto& world : _worlds) {
         SAFE_RELEASE(world);
     }
@@ -48,15 +42,10 @@ void PhysicsLayer::OnDetach() {
 
 }
 
-btDefaultCollisionConfiguration* PhysicsLayer::GetCollisionConfiguration() {
-    return _collision_configuration;
-}
-btGhostPairCallback* PhysicsLayer::GetGhostPairCallback() {
-    return _ghost_callback;
-}
 void PhysicsLayer::AddWorld(PhysicsWorld* world) {
     _worlds.push_back(world);
 }
+
 void PhysicsLayer::RemoveWorld(PhysicsWorld* world) {
     std::remove(_worlds.begin(), _worlds.end(), world);
     _worlds.pop_back();

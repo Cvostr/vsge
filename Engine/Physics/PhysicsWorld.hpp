@@ -3,6 +3,7 @@
 #include <bullet/BulletSoftBody/btSoftRigidDynamicsWorld.h>
 #include <bullet/btBulletCollisionCommon.h>
 #include <bullet/btBulletDynamicsCommon.h>
+#include <bullet/BulletCollision/CollisionDispatch/btGhostObject.h>
 #include <Math/Vec3.hpp>
 #include <Scene/Entity.hpp>
 
@@ -12,8 +13,10 @@ namespace VSGE {
 		btSoftRigidDynamicsWorld* _world;
 
 		btSequentialImpulseConstraintSolver* _constraint_solver;
+		btDefaultCollisionConfiguration* _collision_configuration;
 		btBroadphaseInterface* _broadphase;
 		btCollisionDispatcher* _collision_dispatcher;
+		btGhostPairCallback* _ghost_callback;
 		//btSoftBodyWorldInfo* _world_info;
 		bool _active;
 	public:

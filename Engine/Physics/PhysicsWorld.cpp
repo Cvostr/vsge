@@ -11,7 +11,9 @@ PhysicsWorld::PhysicsWorld():
     _world(nullptr),
     _constraint_solver(nullptr),
     _broadphase(nullptr),
+    _collision_configuration(nullptr),
     _collision_dispatcher(nullptr),
+    _ghost_callback(nullptr),
     _active(false)
 {
 }
@@ -27,27 +29,32 @@ void PhysicsWorld::Create()
     // Setup World physics caches
     _broadphase = new btDbvtBroadphase();
     _constraint_solver = new btSequentialImpulseConstraintSolver();
-    _collision_dispatcher = new btCollisionDispatcher(layer->GetCollisionConfiguration());
+    _collision_configuration = new btSoftBodyRigidBodyCollisionConfiguration();
+    _collision_dispatcher = new btCollisionDispatcher(_collision_configuration);
+    _ghost_callback = new btGhostPairCallback();
 
     // Create bullet physics world
 	_world = new btSoftRigidDynamicsWorld(
         _collision_dispatcher,
         _broadphase,
         _constraint_solver,
-        layer->GetCollisionConfiguration());
+        _collision_configuration);
 
+    // Specify ghost pair callback
     _world->getBroadphase()->getOverlappingPairCache()->
-        setInternalGhostPairCallback(layer->GetGhostPairCallback());
+        setInternalGhostPairCallback(_ghost_callback);
 
     PhysicsLayer::Get()->AddWorld(this);
 }
 void PhysicsWorld::Destroy() {
     PhysicsLayer::Get()->RemoveWorld(this);
 	SAFE_RELEASE(_world)
+    SAFE_RELEASE(_ghost_callback)
 
     SAFE_RELEASE(_constraint_solver)
     SAFE_RELEASE(_broadphase)
     SAFE_RELEASE(_collision_dispatcher)
+    SAFE_RELEASE(_collision_configuration)
 }
 btSoftRigidDynamicsWorld* PhysicsWorld::GetWorld() {
 	return _world;
