@@ -24,6 +24,7 @@ set(SRC_FILES
 				Core/VarTypes/StringHash.cpp
 				Engine/Application.cpp
 				Engine/Window.cpp
+				Engine/Display.cpp
 				Graphics/Animation.cpp
 				Graphics/AnimationChannel.cpp
 				Graphics/Bone.cpp
@@ -187,6 +188,7 @@ set(HEADER1_FILES	Audio/AudioBuffer.hpp
 					Engine/ApplicationLayer.hpp
 					Engine/Event.hpp
 					Engine/Window.hpp
+					Engine/Display.hpp
 					Engine/WindowEvent.hpp
 
 					Math/AABB.hpp
