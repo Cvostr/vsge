@@ -67,19 +67,25 @@ void Application::QueueEvent(const IEvent* event)
 	_queuedEvents.push((IEvent*)event);
 }
 
-void Application::Run() {
+void Application::Run() 
+{
 	_running = true;
 
-	while (_running) {
+	while (_running) 
+	{
 		this->_window->PollEvents();
 		OnUpdate();
 	}
-}
 
-void Application::Stop() { 
-	_running = false;
+	// Application was queued to destroy
 	_window->DestroyWindow();
 	RemoveAllLayers();
+}
+
+void Application::Stop() {
+	// Do not destroy application immediately
+	// Queue it to do before next cycle
+	_running = false;
 }
 
 void Application::AddLayer(IApplicationLayer* layer) {
@@ -100,9 +106,17 @@ void Application::RemoveLayer(IApplicationLayer* layer) {
 	delete layer;
 }
 
-void Application::RemoveAllLayers() {
+void Application::RemoveAllLayers() 
+{
+	// Destroy layers in reverse order to keep dependencies
 	while (_layers.size() > 0)
-		RemoveLayer(_layers[0]);
+	{
+		IApplicationLayer* layer = _layers[_layers.size() - 1];
+		_layers.pop_back();
+
+		layer->OnDetach();
+		delete layer;
+	}
 }
 
 void Application::SetRenderer(IRenderer* renderer) {
