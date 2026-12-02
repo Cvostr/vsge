@@ -51,6 +51,7 @@ namespace VSGE {
 		static SceneLayer* _this;
 	public:
 		SceneLayer();
+		~SceneLayer();
 
 		static SceneLayer* Get() {
 			return _this;

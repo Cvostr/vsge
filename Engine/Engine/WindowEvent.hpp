@@ -159,7 +159,7 @@ namespace VSGE {
 		EVENT_CLASS_TYPE(EventType::EventLibraryWindowEvent)
 
 		LibraryWindowEvent() {
-
+			ptr = nullptr;
 		}
 	};
 }

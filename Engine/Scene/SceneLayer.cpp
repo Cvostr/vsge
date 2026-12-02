@@ -16,6 +16,12 @@ SceneLayer::SceneLayer() {
 	_this = this;
 }
 
+SceneLayer::~SceneLayer()
+{
+	SAFE_RELEASE_ARR(_scene_backup_data)
+	_scene_backup_size = 0;
+}
+
 void SceneLayer::AddScene() {
 	Scene* scene = new Scene;
 	scene->NewScene();

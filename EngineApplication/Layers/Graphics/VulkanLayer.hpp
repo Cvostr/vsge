@@ -12,11 +12,13 @@ namespace VSGE {
 	class VulkanLayer : public IApplicationLayer {
 	private:
 		VulkanPresenter* _presenter;
-
 		VulkanSemaphore* _imageAvailable;
 
 		void UpdatePresentingTexture();
 	public:
+
+		VulkanLayer();
+
 		void OnAttach();
 		void OnUpdate();
 		void OnDetach();

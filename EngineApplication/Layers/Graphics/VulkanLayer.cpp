@@ -4,6 +4,11 @@
 
 using namespace VSGE;
 
+VulkanLayer::VulkanLayer():
+    _presenter(nullptr),
+    _imageAvailable(nullptr)
+{}
+
 void VulkanLayer::OnAttach() {
     VSGE::VulkanRAPI* vk = VSGE::VulkanRAPI::Get();
 
