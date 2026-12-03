@@ -19,6 +19,7 @@ set(API_SRC_FILES
     Api/Application.cs
     Api/Screen.cs
     Api/Cursor.cs
+    Api/Display.cs
     Api/Scenes.cs
     Api/Resources.cs
     Api/Fonts.cs
