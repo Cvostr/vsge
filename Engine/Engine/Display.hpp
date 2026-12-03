@@ -95,5 +95,12 @@ namespace VSGE {
 		/// </summary>
 		/// <returns></returns>
 		static std::vector<Display> GetAll();
+		
+		/// <summary>
+		/// Obtain Display info by specified internal ID
+		/// </summary>
+		/// <param name="id">internal ID of this display, given by presentational library</param>
+		/// <returns></returns>
+		static Display GetById(DisplayId id);
 	};
 }

@@ -274,6 +274,12 @@ void VSGE::Window::DestroyWindow() {
 	}
 }
 
+Display VSGE::Window::GetDisplay()
+{
+    int displayId = SDL_GetWindowDisplayIndex(mWindow);
+    return Display::GetById(displayId);
+}
+
 void* VSGE::Window::GetHWND() {
 	void* result = nullptr;
 #ifdef _WIN32

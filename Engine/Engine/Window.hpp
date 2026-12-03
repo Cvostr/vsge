@@ -2,6 +2,7 @@
 
 #include <Core/VarTypes/Base.hpp>
 #include <SDL2/SDL.h>
+#include "Display.hpp"
 
 namespace VSGE {
 
@@ -122,5 +123,10 @@ namespace VSGE {
 		/// Collect all window events and send them to application class
 		/// </summary>
 		void PollEvents();
+		/// <summary>
+		/// Get info about display, the window currently in
+		/// </summary>
+		/// <returns>Display info object</returns>
+		Display GetDisplay();
 	};
 }

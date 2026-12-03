@@ -69,21 +69,31 @@ int Display::GetHeight() const
 
 std::vector<DisplayMode> Display::GetModes()
 {
-    int displayIndex = 0;
-    int modeCount = SDL_GetNumDisplayModes(displayIndex);
+    int modeCount = SDL_GetNumDisplayModes(_id);
 
     std::vector<DisplayMode> res;
 
     for (int i = 0; i < modeCount; ++i)
     {
         SDL_DisplayMode mode;
-        if (SDL_GetDisplayMode(displayIndex, i, &mode) == 0)
+        if (SDL_GetDisplayMode(_id, i, &mode) == 0)
         {
             res.push_back(DisplayMode(mode.w, mode.h, mode.refresh_rate));
         }
     }
 
     return res;
+}
+
+Display Display::GetById(DisplayId id)
+{
+    const char* name = SDL_GetDisplayName(id);
+    std::string sName = name ? name : "Unknown Display";
+
+    SDL_Rect bounds;
+    SDL_GetDisplayBounds(id, &bounds);
+
+    return Display(id, sName, bounds.x, bounds.y, bounds.w, bounds.h);
 }
 
 std::vector<Display> Display::GetAll()
@@ -93,13 +103,7 @@ std::vector<Display> Display::GetAll()
 
     for (int i = 0; i < count; i++) 
     {
-        const char* name = SDL_GetDisplayName(i);
-        std::string sName = name ? name : "Unknown Display";
-
-        SDL_Rect bounds;
-        SDL_GetDisplayBounds(i, &bounds);
-
-        res.push_back(Display(i, sName, bounds.x, bounds.y, bounds.w, bounds.h));
+        res.push_back(GetById(i));
     }
 
     return res;
