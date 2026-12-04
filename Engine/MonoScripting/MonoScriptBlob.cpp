@@ -2,6 +2,7 @@
 #include "MonoScriptingLayer.hpp"
 #include <Core/Logger.hpp>
 #include <stdexcept>
+#include <string.h>
 
 using namespace VSGE;
 
