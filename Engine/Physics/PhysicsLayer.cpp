@@ -47,6 +47,6 @@ void PhysicsLayer::AddWorld(PhysicsWorld* world) {
 }
 
 void PhysicsLayer::RemoveWorld(PhysicsWorld* world) {
-    std::remove(_worlds.begin(), _worlds.end(), world);
-    _worlds.pop_back();
+    auto it = std::remove(_worlds.begin(), _worlds.end(), world);
+    _worlds.erase(it, _worlds.end());
 }

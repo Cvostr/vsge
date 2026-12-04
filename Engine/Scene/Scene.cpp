@@ -26,7 +26,7 @@ Scene::Scene(Scene&& scene) noexcept:
 	scene._physics_world = nullptr;
 }
 
-Scene& Scene::operator=(Scene&& other)
+Scene& Scene::operator=(Scene&& other) noexcept
 {
 	Destroy();
 	_state = other._state;

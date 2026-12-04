@@ -38,7 +38,7 @@ namespace VSGE {
 		Scene(Scene&&) noexcept;
 		~Scene();
 
-		Scene& operator=(Scene&& other);
+		Scene& operator=(Scene&& other) noexcept;
 
 		/// <summary>
 		/// Clear all objects and setup new empty scene
