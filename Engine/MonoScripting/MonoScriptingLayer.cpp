@@ -90,8 +90,20 @@ bool MonoScriptingLayer::CreateRootDomain() {
     mono_set_dirs(monoLibDir.c_str(), monoEtcDir.c_str());
 
     // Init debugging, should be done before domain creation
-    if (_enableDebugging) {
+    if (_enableDebugging) 
+    {
         SetupDebugging();
+    }
+    else
+    {
+        // Workaround for null for Win32
+        // Currently null reference will crash whole program. For example:
+        // Entity re = null;
+        // re.SetName("TEST");
+        // TODO: Update Mono for Win32
+#ifdef _WIN32
+        _putenv_s("MONO_DEBUG", "explicit-null-checks");
+#endif
     }
 
 	// Create domain
