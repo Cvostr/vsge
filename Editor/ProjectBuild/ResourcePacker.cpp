@@ -123,10 +123,10 @@ void ResourcePacker::Write()
 
         *this << "Writing resource " << resource->GetName() << "\n";
 
-        //Прочитать файл
+        //пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
         byte* file_data = nullptr;
         size_t file_size = 0;
-        bool result = LoadFile(resource->GetDataDescription().file_path, (char**)&file_data, &file_size);
+        bool result = LoadFile(resource->GetDataDescription().file_path, (char**)&file_data, (uint64*)&file_size);
         if (result) 
         {
             if (resource->GetResourceType() == RESOURCE_TYPE_TEXTURE)
