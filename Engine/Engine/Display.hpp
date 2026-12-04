@@ -90,6 +90,8 @@ namespace VSGE {
 		/// <returns></returns>
 		std::vector<DisplayMode> GetModes();
 
+		DisplayMode GetCurrentMode();
+
 		/// <summary>
 		/// Get all connected displays
 		/// </summary>

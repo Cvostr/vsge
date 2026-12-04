@@ -86,8 +86,18 @@ static MonoArray* GetAllModes(DisplayId id)
 	return result;
 }
 
+static MonoObject* GetCurrentMode(DisplayId id)
+{
+	MonoImage* image = MonoScriptingLayer::Get()->GetScriptsBlob()->GetApiImage();
+	MonoClass* displayModeClass = mono_class_from_name(image, "", "DisplayMode");
+
+	auto mode = VSGE::Display::GetById(id).GetCurrentMode();
+	return MakeDisplayModeObject(displayModeClass, mode);
+}
+
 void VSGE::BindDisplayApi()
 {
 	MonoScriptingLayer::AddInternalCall("Display::i_GetAll()", GetAllDisplays);
 	MonoScriptingLayer::AddInternalCall("Display::i_GetModes(ulong)", GetAllModes);
+	MonoScriptingLayer::AddInternalCall("Display::i_GetCurrentMode(ulong)", GetCurrentMode);
 }

@@ -85,6 +85,13 @@ std::vector<DisplayMode> Display::GetModes()
     return res;
 }
 
+DisplayMode Display::GetCurrentMode()
+{
+    SDL_DisplayMode mode;
+    SDL_GetCurrentDisplayMode(_id, &mode);
+    return DisplayMode(mode.w, mode.h, mode.refresh_rate);
+}
+
 Display Display::GetById(DisplayId id)
 {
     const char* name = SDL_GetDisplayName(id);
