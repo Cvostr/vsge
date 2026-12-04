@@ -41,6 +41,7 @@ Application* VSGEMain(int argc, char* argv[]) {
 	MonoScriptingLayer* mono_scripting_layer = new MonoScriptingLayer(false);
 	
 	app->AddLayer(mono_scripting_layer);
+	app->AddLayer(phys_layer);
 	app->AddLayer(new SceneLayer);
 
 	if (!descr.headless) {
@@ -55,8 +56,6 @@ Application* VSGEMain(int argc, char* argv[]) {
 		AddDefaultMaterial();
 		AddDefaultMeshes();
 	}
-
-	app->AddLayer(phys_layer);
 
 	app->AddLayer(new ResourceLayer);
 	app->AddLayer(new AudioLayer);

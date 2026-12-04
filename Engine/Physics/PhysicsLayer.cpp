@@ -20,9 +20,6 @@ PhysicsLayer::PhysicsLayer() {
 }
 
 PhysicsLayer::~PhysicsLayer() {
-    for (auto& world : _worlds) {
-        SAFE_RELEASE(world);
-    }
     _worlds.clear();
 }
 

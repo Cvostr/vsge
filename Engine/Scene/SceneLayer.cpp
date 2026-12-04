@@ -20,6 +20,10 @@ SceneLayer::~SceneLayer()
 {
 	SAFE_RELEASE_ARR(_scene_backup_data)
 	_scene_backup_size = 0;
+
+	for (auto& scene : _scenes) {
+		SAFE_RELEASE(scene);
+	}
 }
 
 void SceneLayer::AddScene() {
