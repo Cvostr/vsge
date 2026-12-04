@@ -18,4 +18,7 @@ public class Screen
 
     [MethodImpl(MethodImplOptions.InternalCall)]
     public static extern void SetResizable(bool resizable);
+
+    [MethodImpl(MethodImplOptions.InternalCall)]
+    public static extern Display GetDisplay();
 }

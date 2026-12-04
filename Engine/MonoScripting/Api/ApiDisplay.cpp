@@ -1,11 +1,12 @@
 #include "ApiBindings.hpp"
+#include "ApiConstructors.hpp"
 #include <Engine/Application.hpp>
 #include <MonoScripting/MonoScriptingLayer.hpp>
 #include <Engine/Display.hpp>
 
 using namespace VSGE;
 
-static MonoObject* MakeDisplayObject(MonoClass* displayClass, const VSGE::Display& disp)
+MonoObject* VSGE::MakeDisplayObject(MonoClass* displayClass, const VSGE::Display& disp)
 {
 	MonoClassField* fieldDesc = nullptr;
 	MonoObject* obj = mono_object_new(MonoScriptingLayer::Get()->GetDomain(), displayClass);
@@ -38,7 +39,7 @@ static MonoObject* MakeDisplayModeObject(MonoClass* displayModeClass, const VSGE
 	fieldDesc = mono_class_get_field_from_name(displayModeClass, "_height");
 	mono_field_set_value(obj, fieldDesc, &height);
 
-	// Height
+	// Refresh Rate
 	double rate = mode.GetRefreshRate();
 	fieldDesc = mono_class_get_field_from_name(displayModeClass, "_refreshRate");
 	mono_field_set_value(obj, fieldDesc, &rate);
