@@ -11,6 +11,7 @@ namespace VSGE {
 	void BindTimeApi();
 	void BindInputApi();
 	void BindCursorApi();
+	void BindDisplayApi();
 	void BindEntityComponentsApi();
 	void BindUi();
 	void BindFonts();

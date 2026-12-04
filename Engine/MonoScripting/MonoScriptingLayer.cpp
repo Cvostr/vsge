@@ -120,6 +120,7 @@ bool MonoScriptingLayer::CreateRootDomain() {
     BindResourcesApi();
     BindInputApi();
     BindCursorApi();
+    BindDisplayApi();
     BindTimeApi();
     BindEntityComponentsApi();
 

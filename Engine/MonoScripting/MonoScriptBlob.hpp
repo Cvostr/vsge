@@ -15,8 +15,12 @@ namespace VSGE {
 	private:
 		MonoAssembly* m_assembly;
 		MonoImage* m_image;
+		MonoImage* m_ApiImage;
 		std::vector<MonoClassDesc*> m_class_descs;
+
 		void ClearDescs();
+		void BuildMonoClassDescsList();
+		MonoImage* GetDependencyImage(const char* targetAssemblyName);
 	public:
 
 		MonoScriptBlob();
@@ -24,6 +28,7 @@ namespace VSGE {
 
 		MonoAssembly* GetAssembly();
 		MonoImage* GetImage();
+		MonoImage* GetApiImage();
 		MonoClassDesc* GetMonoClassDesc(const std::string& class_name, const std::string& namespace_name = "");
 		const std::vector<MonoClassDesc*>& GetClassesDescs() const;
 
@@ -36,6 +41,5 @@ namespace VSGE {
 		/// <returns>0 - success, 1 - assembly load failed, 2 - image load failed</returns>
 		int LoadFromFile(const std::string& path);
 		MonoMethod* GetMethodByDescription(MonoMethodDesc* method_desc);
-		void BuildMonoClassDescsList();
 	};
 }
