@@ -49,6 +49,7 @@ set(SRC_FILES
                 Misc/EditorIcons.cpp
                 Misc/DialogWindows.cpp
                 Misc/TerrainThreadedEditor.cpp
+                Misc/EditorMonoStubs.cpp
                 ProjectBuild/ResourcePacker.cpp
                 ProjectBuild/TextureCompressor.cpp
                 Windows/BrowserWindow.cpp
@@ -104,6 +105,7 @@ set(HEADER_FILES   Base/Events.hpp
                     Misc/VkGizmos.hpp
                     Misc/VkMaterialsThumbnails.hpp
                     Misc/TerrainThreadedEditor.hpp
+                    Misc/EditorMonoStubs.hpp
                     
                     MonoScripting/MonoScriptCompile.hpp
                     MonoScripting/MonoScriptStorage.hpp

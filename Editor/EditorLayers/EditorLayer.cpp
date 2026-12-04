@@ -602,8 +602,18 @@ void EditorLayer::fileEvent(const FilesystemEvent& event)
 	}
 }
 
-void EditorLayer::OnWindowClose(const VSGE::EventWindowClose& close) {
-	Application::Get()->Stop();
+void EditorLayer::OnWindowClose(const VSGE::EventWindowClose& close) 
+{
+	Mpi::MessageDialogDesc desc;
+	desc.dialogTitle = "Confirm Exit";
+	desc.dialogMessage = "Are you sure you want to exit?";
+	desc.buttons = Mpi::MESSAGE_DIALOG_BTN_YES_NO;
+	desc.dialogType = Mpi::MESSAGE_DIALOG_TYPE_QUESTION;
+	Mpi::DialogUserAction action = Mpi::Dialog::MessageDialog(desc);
+	if (action == Mpi::DIALOG_USER_ACTION_ACCEPT) 
+	{
+		Application::Get()->Stop();
+	}
 }
 
 void EditorLayer::OnMessageEvent(const VSGE::MessageEvent& me) {

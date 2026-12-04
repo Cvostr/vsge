@@ -19,6 +19,7 @@
 #include <Windows/CreateProjectWindow.hpp>
 #include <Misc/VkMaterialsThumbnails.hpp>
 #include <Misc/VkGizmos.hpp>
+#include <Misc/EditorMonoStubs.hpp>
 
 #include <Resources/DefaultResources.hpp>
 #include <Graphics/FontManager.hpp>
@@ -44,6 +45,11 @@ Application* VSGEMain(int argc, char* argv[]) {
 
 	MonoScriptingLayer* mono_scripting_layer = new MonoScriptingLayer(true);
 	app->AddLayer(mono_scripting_layer);
+
+	// Stub destructive Mono calls
+	// Should do that immideately after MonoLayer creation because JIT should not have time to compile with old method pointers
+	// Overwise, this operation won't take any effect
+	VSGEditor::EditorStubAllCalls();
 
 	app->AddLayer(new PhysicsLayer);
 	app->AddLayer(new SceneLayer);
