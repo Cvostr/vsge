@@ -178,6 +178,8 @@ void MonoScriptingLayer::ReleaseDomain()
         #endif
         _domain = nullptr;
     }
+
+    _scripts_blob->Release();
 }
 
 void MonoScriptingLayer::AttachThread(){

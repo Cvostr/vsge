@@ -26,16 +26,11 @@ void MonoScriptBlob::ClearDescs() {
 }
 
 
-void MonoScriptBlob::Release() {
-	if (m_assembly) {
-		mono_assembly_close(m_assembly);
-		//mono_free(_assembly);
-		m_assembly = nullptr;
-	}
-	if (m_image) {
-		//mono_free(_image);
-		//_image = nullptr;
-	}
+void MonoScriptBlob::Release() 
+{
+	m_assembly = nullptr;
+	m_image = nullptr;
+	m_ApiImage = nullptr;
 }
 
 MonoAssembly* MonoScriptBlob::GetAssembly() {
