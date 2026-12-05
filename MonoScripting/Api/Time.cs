@@ -8,5 +8,5 @@ public class Time
     public static extern float GetDeltaTime();  
 
     [MethodImpl(MethodImplOptions.InternalCall)]
-    public static extern ulong GetTicks();  
+    public static extern void SetTimeScale(float scale);  
 }

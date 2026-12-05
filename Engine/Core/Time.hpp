@@ -11,6 +11,7 @@ namespace VSGE {
 		uint64 mLast;
 		uint64 mNow;
 		uint64 mFramesCount;
+		float mTimeScale;
 		float DeltaTime;
 	public:
 		TimePerf();
@@ -24,6 +25,11 @@ namespace VSGE {
 		/// </summary>
 		/// <returns></returns>
 		float GetDeltaTime();
+		/// <summary>
+		/// Sets the global time scale of the application.
+		/// </summary>
+		/// <param name="timeScale">The scale at which time passes (1.0 is normal speed, 0.5 is half speed, 0 is paused)</param>
+		void SetTimeScale(float timeScale);
 		/// <summary>
 		/// Count of drawn frames
 		/// </summary>

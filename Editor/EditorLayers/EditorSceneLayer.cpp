@@ -1,5 +1,6 @@
 #include "EditorSceneLayer.hpp"
 
+#include <Core/Time.hpp>
 #include <Engine/Application.hpp>
 #include <MonoScripting/MonoScriptStorage.hpp>
 #include <mpi/Desktop/Dialog.hpp>
@@ -8,6 +9,7 @@
 #include "Windows/InspectorWindow.hpp"
 
 using namespace VSGEditor;
+using namespace VSGE;
 
 EditorSceneLayer* EditorSceneLayer::_this = nullptr;
 
@@ -80,6 +82,9 @@ void EditorSceneLayer::PauseScene() {
 void EditorSceneLayer::StopScene() {
     VSGE::Application* app = VSGE::Application::Get();
     VSGE::SceneLayer* scene_layer = app->GetLayer<VSGE::SceneLayer>();
+
+    // Restore default time scale
+    TimePerf::Get()->SetTimeScale(1.f);
 
     EditorLayer::Get()->SetEditorCameraMode(EDITOR_CAMERA_MODE_EDIT_CAMERA);
     scene_layer->StopScene();
