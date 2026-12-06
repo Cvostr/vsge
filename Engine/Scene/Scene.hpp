@@ -21,7 +21,6 @@ namespace VSGE {
 	private:
 		Entity* _rootEntity;
 		SceneEnvironmentSettings _environment_settings;
-		std::map<AABB, std::vector<Entity*>> _scene_tree;
 		std::queue<Entity*> _destroyQueue;
 		PhysicsWorld* _physics_world;
 
@@ -115,8 +114,16 @@ namespace VSGE {
 		/// Calls OnDestroy() on each Entity
 		/// </summary>
 		void Stop();
-
+		/// <summary>
+		/// Calls OnUpdate() on Each entity in tree if scene is running
+		/// Also deletes from scene and destroys all Entities, queued for deletion by QueueEntityDestroy()
+		/// </summary>
 		void Update();
+		/// <summary>
+		/// Queue Entity for destroy in the end of this frame. (At the end of Update())
+		/// </summary>
+		/// <param name="entity">Pointer to entity to destroy</param>
+		void QueueEntityDestroy(Entity* entity);
 
 		bool IsSceneRunning();
 
@@ -126,10 +133,6 @@ namespace VSGE {
 
 		bool isLoading();
 
-		void QueueEntityDestroy(Entity* entity);
-
 		void GetEntitiesIntersects(const AABB& bb, std::vector<Entity*>& array, Entity* first = nullptr);
-
-		void UpdateSceneTree(const Vec3& size = Vec3(100, 50, 100));
 	};
 }
