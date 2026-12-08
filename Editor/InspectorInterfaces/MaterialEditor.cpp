@@ -47,8 +47,9 @@ void VSGEditor::DrawMaterialEditor(MaterialResource* material_resource) {
 
 		for (MaterialParameter& param : material->GetParams()) {
 			if (param.name[0] != '@') {
-				DrawVariantInput(param.name, param.value);
-				material->SetParameter(param.name, param.value);
+				if (DrawVariantInput(param.name, param.value)) {
+					material->SetParameter(param.name, param.value);
+				}
 			}
 		}
 	}

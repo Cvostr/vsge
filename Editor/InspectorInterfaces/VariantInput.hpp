@@ -4,5 +4,5 @@
 #include <string>
 
 namespace VSGEditor {
-	void DrawVariantInput(const std::string& label, Variant& value);
+	bool DrawVariantInput(const std::string& label, Variant& value);
 }

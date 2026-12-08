@@ -5,41 +5,45 @@
 using namespace VSGEditor;
 using namespace ImGui;
 
-void VSGEditor::DrawVariantInput(const std::string& label, Variant& value) {
+bool VSGEditor::DrawVariantInput(const std::string& label, Variant& value) 
+{
+	bool result = false;
 	const char* label_s = label.c_str();
 	switch (value.GetType()) {
 	case VALUE_TYPE_INT32:
-		DrawIntControl(label_s, value.GetValue<int>());
+		result = DrawIntControl(label_s, value.GetValue<int>());
 		break;
 	case VALUE_TYPE_FLOAT:
-		DrawFloatControl(label_s, value.GetValue<float>());
+		result = DrawFloatControl(label_s, value.GetValue<float>());
 		break;
 	case VALUE_TYPE_DOUBLE:
-		InputDouble(label_s, &value.GetValue<double>());
+		result = InputDouble(label_s, &value.GetValue<double>());
 		break;
 	case VALUE_TYPE_BOOL:
-		DrawCheckboxControl(label_s, value.GetValue<bool>());
+		result = DrawCheckboxControl(label_s, value.GetValue<bool>());
 		break;
 	case VALUE_TYPE_VEC3F:
-		DrawVec3Control(label_s, value.GetValue<Vec3>());
+		result = DrawVec3Control(label_s, value.GetValue<Vec3>());
 		break;
 	case VALUE_TYPE_VEC3I:
-		InputInt3(label_s, (int*)&value.GetValue<Vec3i>());
+		result = InputInt3(label_s, (int*)&value.GetValue<Vec3i>());
 		break;
 	case VALUE_TYPE_VEC2F:
-		InputFloat2(label_s, (float*)&value.GetValue<Vec2>());
+		result = DrawVec2Control(label_s, value.GetValue<Vec2>());
 		break;
 	case VALUE_TYPE_VEC2I:
-		InputInt2(label_s, (int*)&value.GetValue<Vec2i>());
+		result = DrawVec2iControl(label_s, value.GetValue<Vec2i>());
 		break;
 	case VALUE_TYPE_VEC4F:
-		InputFloat4(label_s, (float*)&value.GetValue<Vec4>());
+		result = InputFloat4(label_s, (float*)&value.GetValue<Vec4>());
 		break;
 	case VALUE_TYPE_VEC4I:
-		InputInt4(label_s, (int*)&value.GetValue<Vec4i>());
+		result = InputInt4(label_s, (int*)&value.GetValue<Vec4i>());
 		break;
 	case VALUE_TYPE_COLOR:
-		DrawColorControl(label_s, value.GetValue<VSGE::Color>());
+		result = DrawColorControl(label_s, value.GetValue<VSGE::Color>());
 		break;
 	}
+
+	return result;
 }

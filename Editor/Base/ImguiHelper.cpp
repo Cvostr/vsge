@@ -59,28 +59,34 @@ bool VSGEditor::DrawVec3Control(const std::string& text, Vec3& value, bool drag)
 	return result;
 }
 
-void VSGEditor::DrawVec2Control(const std::string& text, Vec2& value, bool drag) {
+bool VSGEditor::DrawVec2Control(const std::string& text, Vec2& value, bool drag) {
+	bool result;
 	DrawControlHeader(text);
 	if (drag)
-		ImGui::DragFloat2("##v", &value.x);
+		result = ImGui::DragFloat2("##v", &value.x);
 	else
-		ImGui::InputFloat2("##v", &value.x);
+		result = ImGui::InputFloat2("##v", &value.x);
 	ImGui::PopID();
+	return result;
 }
 
-void VSGEditor::DrawVec2iControl(const std::string& text, Vec2i& value, bool drag) {
+bool VSGEditor::DrawVec2iControl(const std::string& text, Vec2i& value, bool drag) {
+	bool result;
 	DrawControlHeader(text);
 	if (drag)
-		ImGui::DragInt2("##v", &value.x);
+		result = ImGui::DragInt2("##v", &value.x);
 	else
-		ImGui::InputInt2("##v", &value.x);
+		result = ImGui::InputInt2("##v", &value.x);
 	ImGui::PopID();
+	return result;
 }
 
-void VSGEditor::DrawColorControl(const std::string& text, VSGE::Color& value) {
+bool VSGEditor::DrawColorControl(const std::string& text, VSGE::Color& value) {
+	bool res;
 	DrawControlHeader(text);
-	ImGui::ColorEdit3("##v", &value.r);
+	res = ImGui::ColorEdit3("##v", &value.r);
 	ImGui::PopID();
+	return res;
 }
 
 bool VSGEditor::DrawFloatControl(const std::string& text, float& value) {
@@ -91,16 +97,20 @@ bool VSGEditor::DrawFloatControl(const std::string& text, float& value) {
 	return res;
 }
 
-void VSGEditor::DrawIntControl(const std::string& text, int& value) {
+bool VSGEditor::DrawIntControl(const std::string& text, int& value) {
+	bool res;
 	DrawControlHeader(text);
-	ImGui::InputInt("##v", &value);
+	res = ImGui::InputInt("##v", &value);
 	ImGui::PopID();
+	return res;
 }
 
-void VSGEditor::DrawCheckboxControl(const std::string& text, bool& value) {
+bool VSGEditor::DrawCheckboxControl(const std::string& text, bool& value) {
+	bool res;
 	DrawControlHeader(text);
-	ImGui::Checkbox("##v", &value);
+	res = ImGui::Checkbox("##v", &value);
 	ImGui::PopID();
+	return res;
 }
 
 bool VSGEditor::DrawStringControl(const std::string& text, std::string& value) {

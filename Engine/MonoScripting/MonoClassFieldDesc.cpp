@@ -39,6 +39,8 @@ ValueType VSGE::ConvertStrToType(const std::string& str_type) {
 		return VALUE_TYPE_VEC3F;
 	else if (str_type == "Vec2")
 		return VALUE_TYPE_VEC2F;
+	else if (str_type == "Vec2i")
+		return VALUE_TYPE_VEC2I;
 	else if (str_type == "Vec4")
 		return VALUE_TYPE_VEC4F;
 	else if (str_type == "Quat")

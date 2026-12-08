@@ -6,12 +6,12 @@
 
 namespace VSGEditor {
 	bool DrawVec3Control(const std::string& text, Vec3& value, bool drag = false);
-	void DrawVec2Control(const std::string& text, Vec2& value, bool drag = false);
-	void DrawVec2iControl(const std::string& text, Vec2i& value, bool drag = false);
-	void DrawColorControl(const std::string& text, VSGE::Color& value);
+	bool DrawVec2Control(const std::string& text, Vec2& value, bool drag = false);
+	bool DrawVec2iControl(const std::string& text, Vec2i& value, bool drag = false);
+	bool DrawColorControl(const std::string& text, VSGE::Color& value);
 	bool DrawFloatControl(const std::string& text, float& value);
-	void DrawIntControl(const std::string& text, int& value);
-	void DrawCheckboxControl(const std::string& text, bool& value);
+	bool DrawIntControl(const std::string& text, int& value);
+	bool DrawCheckboxControl(const std::string& text, bool& value);
 	bool DrawStringControl(const std::string& text, std::string& value);
 	bool DrawComboControl(const std::string& text, const std::string& current);
 }
