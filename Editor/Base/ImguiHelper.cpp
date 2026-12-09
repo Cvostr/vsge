@@ -48,6 +48,17 @@ void DrawControlHeader(const std::string& title) {
 	ImGui::PushID(title.c_str());
 }
 
+bool VSGEditor::DrawVec4Control(const std::string& text, Vec4& value, bool drag) {
+	bool result;
+	DrawControlHeader(text);
+	if (drag)
+		result = ImGui::DragFloat4("##v", &value.x);
+	else
+		result = ImGui::InputFloat4("##v", &value.x);
+	ImGui::PopID();
+	return result;
+}
+
 bool VSGEditor::DrawVec3Control(const std::string& text, Vec3& value, bool drag) {
 	bool result;
 	DrawControlHeader(text);
@@ -93,6 +104,14 @@ bool VSGEditor::DrawFloatControl(const std::string& text, float& value) {
 	bool res;
 	DrawControlHeader(text);
 	res = ImGui::InputFloat("##v", &value);
+	ImGui::PopID();
+	return res;
+}
+
+bool VSGEditor::DrawDoubleControl(const std::string& text, double& value) {
+	bool res;
+	DrawControlHeader(text);
+	res = ImGui::InputDouble("##v", &value);
 	ImGui::PopID();
 	return res;
 }

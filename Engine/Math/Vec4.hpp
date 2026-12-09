@@ -34,11 +34,11 @@ public:
 		return sqrtf(x * x + y * y + z * z + w * w);
 	}
 
-	const T& operator[](uint32 i) const {
+	const T& operator[](size_t i) const {
 		return Values[i];
 	}
 
-	T& operator[](uint32 i) {
+	T& operator[](size_t i) {
 		return Values[i];
 	}
 

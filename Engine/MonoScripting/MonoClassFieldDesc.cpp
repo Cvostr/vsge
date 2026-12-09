@@ -31,7 +31,7 @@ ValueType VSGE::ConvertStrToType(const std::string& str_type) {
 		return VALUE_TYPE_BOOL;
 	else if (str_type == "Float" || str_type == "Single")
 		return VALUE_TYPE_FLOAT;
-	else if (str_type == "double")
+	else if (str_type == "double" || str_type == "Double")
 		return VALUE_TYPE_DOUBLE;
 	else if (str_type == "String")
 		return VALUE_TYPE_STRING;

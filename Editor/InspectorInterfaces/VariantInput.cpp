@@ -17,7 +17,7 @@ bool VSGEditor::DrawVariantInput(const std::string& label, Variant& value)
 		result = DrawFloatControl(label_s, value.GetValue<float>());
 		break;
 	case VALUE_TYPE_DOUBLE:
-		result = InputDouble(label_s, &value.GetValue<double>());
+		result = DrawDoubleControl(label_s, value.GetValue<double>());
 		break;
 	case VALUE_TYPE_BOOL:
 		result = DrawCheckboxControl(label_s, value.GetValue<bool>());
@@ -35,7 +35,7 @@ bool VSGEditor::DrawVariantInput(const std::string& label, Variant& value)
 		result = DrawVec2iControl(label_s, value.GetValue<Vec2i>());
 		break;
 	case VALUE_TYPE_VEC4F:
-		result = InputFloat4(label_s, (float*)&value.GetValue<Vec4>());
+		result = DrawVec4Control(label_s, value.GetValue<Vec4>());
 		break;
 	case VALUE_TYPE_VEC4I:
 		result = InputInt4(label_s, (int*)&value.GetValue<Vec4i>());
