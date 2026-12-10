@@ -125,18 +125,7 @@ void File_Menu::OnSave() {
 		else
 			SaveScene(el->GetOpenedSceneFile());
 		
-		//save all materials
-		ResourceCache* res_cache = ResourceCache::Get();
-		for (size_t resource_i = 0; resource_i < res_cache->GetResourcesCount(); resource_i++) {
-			Resource* res = res_cache->GetResources()[resource_i];
-			if (res->GetResourceType() == RESOURCE_TYPE_MATERIAL && !res->IsDefault()) {
-				MaterialResource* mat_res = (MaterialResource*)res;
-
-				std::string dest_path = mat_res->GetDataDescription().file_path;
-				if (dest_path.size() > 0 && mat_res->GetState() == RESOURCE_STATE_READY)
-					mat_res->GetMaterial()->Serialize(dest_path);
-			}
-		}
+		el->SaveEditedResources();
 	}
 	else {
 		Mpi::MessageDialogDesc desc;

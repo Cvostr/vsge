@@ -3,19 +3,29 @@
 #include "ResourcePicker.hpp"
 #include <imgui.h>
 #include <Graphics/MaterialTemplateCache.hpp>
+#include <EditorLayers/EditorLayer.hpp>
 
 using namespace VSGE;
 
-void VSGEditor::DrawMaterialEditor(MaterialResource* material_resource) {
+void VSGEditor::DrawMaterialEditor(MaterialResource* material_resource) 
+{
+	EditorLayer* editorLayer = EditorLayer::Get();
 	MaterialTemplateCache* mtemplates = MaterialTemplateCache::Get();
 	Material* material = material_resource->GetMaterial();
 
+	// Currently its not possible to detect that texture was actually changed
+	// so add material as editor at any frame
+	// TODO: Detect texture changes
+	editorLayer->MarkResourceEdited(material_resource);
+
+	// Load material, if it is unloaded
 	if (material_resource->IsUnloaded()) {
 		material_resource->Load();
 		return;
 	}
 
 	if (material_resource->IsReady()) {
+		// Prevent material from unloading, while editing it
 		material_resource->Use();
 		MaterialTemplate* _template = material->GetTemplate();
 		std::string current_template_name = "";

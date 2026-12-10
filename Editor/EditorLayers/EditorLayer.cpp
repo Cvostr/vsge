@@ -316,6 +316,39 @@ void EditorLayer::RecompileScripts()
 	}
 }
 
+void EditorLayer::MarkResourceEdited(Resource* res)
+{
+	if (std::find(_editedResources.begin(), _editedResources.end(), res) == _editedResources.end()) {
+		_editedResources.push_back(res);
+	}
+
+	// Forbid resource release
+	res->SetFlags(res->GetFlags() | RESOURCE_FLAG_KEEP_LOADED);
+}
+
+void EditorLayer::SaveEditedResources()
+{
+	// save all materials
+	for (Resource *res : _editedResources)
+	{
+		if (res->GetResourceType() == RESOURCE_TYPE_MATERIAL && !res->IsDefault()) 
+		{
+			MaterialResource* mat_res = (MaterialResource*)res;
+
+			std::string dest_path = mat_res->GetDataDescription().file_path;
+
+			if (dest_path.size() > 0 && mat_res->GetState() == RESOURCE_STATE_READY) {
+				mat_res->GetMaterial()->Serialize(dest_path);
+			}
+
+			// Allow resource release
+			res->SetFlags(res->GetFlags() & (~RESOURCE_FLAG_KEEP_LOADED));
+		}
+	}
+
+	_editedResources.clear();
+}
+
 bool EditorLayer::GetPickingRay(VSGE::Ray& result) {
 	Vec2i cursor_pos = Input::Get()->GetMouseCursorPos();
 	int32 cursorx = cursor_pos.x;
@@ -527,7 +560,14 @@ void EditorLayer::fileEvent(const FilesystemEvent& event)
 	{
 		Logger::Log(LogType::LOG_TYPE_DEBUG) << "Deleted file " << fwe.getFile().getAbsolutePath() << "\n";
 		Resource* res = ResourceCache::Get()->GetResourceWithFilePath(fileAbsPath);
-		if (res) {
+		if (res) 
+		{
+			// Remove it from edited resources
+			auto it = std::find(_editedResources.begin(), _editedResources.end(), res);
+			if (it != _editedResources.end()) {
+				_editedResources.erase(it);
+			}
+
 			res->Release();
 			for (uint32 subresource_i = 0; subresource_i < res->GetSubresources().size(); subresource_i++) {
 				Resource* subresource = res->GetSubresources()[subresource_i];
