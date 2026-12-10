@@ -81,9 +81,9 @@ namespace VSGE {
 		/// </summary>
 		void OnStart();
 		/// <summary>
-		/// Calls OnStop() on script class
+		/// Calls OnDestroy() on script class
 		/// </summary>
-		void OnStop();
+		void OnDestroy();
 		/// <summary>
 		/// Calls OnUpdate() on script class
 		/// </summary>

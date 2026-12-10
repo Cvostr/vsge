@@ -200,6 +200,7 @@ void Entity::Destroy() {
 		auto script = _scripts[0];
 		auto it = std::remove(_scripts.begin(), _scripts.end(), script);
 		_scripts.pop_back();
+		script->OnDestroy();
 		SAFE_RELEASE(script)
 	}
 

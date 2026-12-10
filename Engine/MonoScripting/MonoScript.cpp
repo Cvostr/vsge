@@ -126,7 +126,13 @@ void* MonoScriptInstance::GetValueOfField(const std::string& field) {
 
 void MonoScriptInstance::CallOnStart() {
     MonoMethod* method = GetMethod("OnStart()");
-    if(method)
+    if (method)
+        CallMethod(method, nullptr);
+}
+
+void MonoScriptInstance::CallOnDestroy() {
+    MonoMethod* method = GetMethod("OnDestroy()");
+    if (method)
         CallMethod(method, nullptr);
 }
 
