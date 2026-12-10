@@ -16,6 +16,7 @@ ResourcePickerWindow::ResourcePickerWindow() {
     reference = nullptr;
     script_reference = nullptr;
     resourceType = RESOURCE_TYPE_NONE;
+    _changed = false;
 }
 
 void ResourcePickerWindow::OnDrawWindow() 
@@ -51,6 +52,7 @@ void ResourcePickerWindow::DrawResourcePicker(ResourceType resourceType) {
     if (_allow_empty_resource) {
         if (ImGui::Button("...", ImVec2(32, 32))) {
             reference->Unset();
+            _changed = true;
             Hide();
         }
     }
@@ -163,6 +165,7 @@ void ResourcePickerWindow::SetResourceType(VSGE::ResourceType type)
 
 void ResourcePickerWindow::SetResourceToReference(Resource* resource) {
     reference->SetResource(resource->getId());
+    _changed = true;
     Hide();
 }
 
@@ -178,9 +181,21 @@ void ResourcePickerWindow::SetAllowEmptyResource(bool empty_resource) {
 void ResourcePickerWindow::SetResourceReference(VSGE::ResourceReference* reference) {
     this->reference = reference;
     script_reference = nullptr;
+    _changed = false;
 }
 
 void ResourcePickerWindow::SetScriptReference(VSGE::EntityScriptComponent* script) {
     script_reference = script;
     reference = nullptr;
+}
+
+bool ResourcePickerWindow::IsChanged(VSGE::ResourceReference* reference)
+{
+    if (reference == this->reference) {
+        bool saved = _changed;
+        _changed = false;
+        return saved;
+    }
+
+    return false;
 }

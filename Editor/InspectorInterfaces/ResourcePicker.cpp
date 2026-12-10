@@ -9,7 +9,7 @@
 using namespace VSGE;
 using namespace VSGEditor;
 
-void VSGEditor::DrawResourcePicker(const std::string& label, ResourceReference& reference, ResourceType resourceType, bool empty_res, uint32 index)
+bool VSGEditor::DrawResourcePicker(const std::string& label, ResourceReference& reference, ResourceType resourceType, bool empty_res, uint32 index)
 {
 	ImVec2 win_size = ImGui::GetWindowSize();
 	ImVec2 text_size = ImGui::CalcTextSize(label.c_str());
@@ -69,10 +69,11 @@ void VSGEditor::DrawResourcePicker(const std::string& label, ResourceReference& 
 	else
 		ImGui::SetCursorPos(cursor + ImVec2(win_size.x - text_size.x - 90, 0));
 
+	ResourcePickerWindow* rpw = ImGuiLayer::Get()->GetWindow<ResourcePickerWindow>();
+
 	std::string btn_text = "Select##" + label + std::to_string(index);
 	if (resourceType == RESOURCE_TYPE_TEXTURE && texture) {
 		if (ImageButtonWithText((void*)texture->imtexture, btn_text.c_str(), nullptr, nullptr, ImVec2(64, 64))) {
-			ResourcePickerWindow* rpw = ImGuiLayer::Get()->GetWindow<ResourcePickerWindow>();
 			rpw->SetAllowEmptyResource(empty_res);
 			rpw->SetResourceType(resourceType);
 			rpw->SetResourceReference(&reference);
@@ -81,7 +82,6 @@ void VSGEditor::DrawResourcePicker(const std::string& label, ResourceReference& 
 	}
 	else if (resourceType == RESOURCE_TYPE_MATERIAL) {
 		if (ImageButtonWithText((void*)mat_texture, btn_text.c_str(), nullptr, nullptr, ImVec2(64, 64))) {
-			ResourcePickerWindow* rpw = ImGuiLayer::Get()->GetWindow<ResourcePickerWindow>();
 			rpw->SetAllowEmptyResource(empty_res);
 			rpw->SetResourceType(resourceType);
 			rpw->SetResourceReference(&reference);
@@ -89,11 +89,12 @@ void VSGEditor::DrawResourcePicker(const std::string& label, ResourceReference& 
 		}
 	}
 	else if (ImGui::Button(btn_text.c_str())) {
-		ResourcePickerWindow* rpw = ImGuiLayer::Get()->GetWindow<ResourcePickerWindow>();
 		rpw->SetAllowEmptyResource(empty_res);
 		rpw->SetResourceType(resourceType);
 		rpw->SetResourceReference(&reference);
 		rpw->Show();
 	}
 	ImGui::Separator();
+
+	return rpw->IsChanged(&reference);
 }

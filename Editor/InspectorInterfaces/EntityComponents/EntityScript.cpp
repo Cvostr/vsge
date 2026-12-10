@@ -41,6 +41,7 @@ void VSGEditor::DrawScriptComponent(VSGE::EntityScriptComponent* esc, uint32 ind
 
 	if (removeComponent) {
 		esc->GetEntity()->RemoveScript(esc);
+		delete esc;
 		return;
 	}
 

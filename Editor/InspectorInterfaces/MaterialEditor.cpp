@@ -13,11 +13,6 @@ void VSGEditor::DrawMaterialEditor(MaterialResource* material_resource)
 	MaterialTemplateCache* mtemplates = MaterialTemplateCache::Get();
 	Material* material = material_resource->GetMaterial();
 
-	// Currently its not possible to detect that texture was actually changed
-	// so add material as editor at any frame
-	// TODO: Detect texture changes
-	editorLayer->MarkResourceEdited(material_resource);
-
 	// Load material, if it is unloaded
 	if (material_resource->IsUnloaded()) {
 		material_resource->Load();
@@ -39,6 +34,7 @@ void VSGEditor::DrawMaterialEditor(MaterialResource* material_resource)
 					current_template_name = mtemplate->GetName();
 					material->SetTemplate(current_template_name);
 					_template = material->GetTemplate();
+					editorLayer->MarkResourceEdited(material_resource);
 				}
 			}
 
@@ -50,8 +46,10 @@ void VSGEditor::DrawMaterialEditor(MaterialResource* material_resource)
 
 		for (MaterialTexture* texture : material->GetTextures()) {
 			if (texture->_name[0] != '@') {
-				DrawResourcePicker(texture->_name.c_str(), texture->_resource, VSGE::RESOURCE_TYPE_TEXTURE, true);
-				material->SetTexture(texture->_name, texture->_resource);
+				if (DrawResourcePicker(texture->_name.c_str(), texture->_resource, VSGE::RESOURCE_TYPE_TEXTURE, true)) {
+					material->SetTexture(texture->_name, texture->_resource);
+					editorLayer->MarkResourceEdited(material_resource);
+				}
 			}
 		}
 
@@ -59,6 +57,7 @@ void VSGEditor::DrawMaterialEditor(MaterialResource* material_resource)
 			if (param.name[0] != '@') {
 				if (DrawVariantInput(param.name, param.value)) {
 					material->SetParameter(param.name, param.value);
+					editorLayer->MarkResourceEdited(material_resource);
 				}
 			}
 		}
