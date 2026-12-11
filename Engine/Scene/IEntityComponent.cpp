@@ -6,6 +6,7 @@
 #include "EntityComponents/LightComponent.hpp"
 #include "EntityComponents/ParticleEmitterComponent.hpp"
 #include "EntityComponents/AudioSourceComponent.hpp"
+#include "EntityComponents/AudioListenerComponent.hpp"
 #include "EntityComponents/RigidBodyComponent.hpp"
 #include "EntityComponents/ColliderComponent.hpp"
 #include "EntityComponents/LightProbeComponent.hpp"
@@ -69,6 +70,9 @@ IEntityComponent* VSGE::CreateEntityComponent(EntityComponentType type) {
 			break;
 		case ENTITY_COMPONENT_COLLIDER:
 			component = new ColliderComponent;
+			break;
+		case ENTITY_COMPONENT_AUDIO_LISTENER:
+			component = new AudioListenerComponent;
 			break;
 		case ENTITY_COMPONENT_CAMERA:
 			component = new Camera;

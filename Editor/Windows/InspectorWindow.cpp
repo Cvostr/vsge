@@ -256,6 +256,7 @@ void InspectorWindow::DrawEntityContents()
 		AddComponentButton<VSGE::LightsourceComponent>();
 		AddComponentButton<VSGE::AnimatorComponent>();
 		AddComponentButton<VSGE::ParticleEmitterComponent>();
+		AddComponentButton<VSGE::AudioListenerComponent>();
 		AddComponentButton<VSGE::AudioSourceComponent>();
 		AddComponentButton<VSGE::ColliderComponent>();
 		AddComponentButton<VSGE::RigidBodyComponent>();
