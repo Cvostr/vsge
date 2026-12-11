@@ -10,10 +10,13 @@ public:
 	T y;
 	T z;
 
+	static const tVec3<T> forward;
+	static const tVec3<T> up;
+
 	tVec3() : x(0), y(0), z(0) {}
 	tVec3(T v) : x(v), y(v), z(v) {}
-	tVec3(T x, T y, T z) : x(x), y(y), z(z) {}
-	tVec3(const tVec2<T> xy, float z) : x(xy.x), y(xy.y), z(z) {}
+	constexpr tVec3(T x, T y, T z) : x(x), y(y), z(z) {}
+	tVec3(const tVec2<T>& xy, float z) : x(xy.x), y(xy.y), z(z) {}
 
 	tVec3 GetNormalized() const {
 		float coeff = 1.f / Length();
@@ -111,6 +114,12 @@ public:
 		return x != r.x && y != r.y && z != r.z;
 	}
 };
+
+template<typename T>
+inline constexpr tVec3<T> tVec3<T>::forward = tVec3<T>(0, 0, 1);
+
+template<typename T>
+inline constexpr tVec3<T> tVec3<T>::up = tVec3<T>(0, 1, 0);
 
 typedef tVec3<float> Vec3;
 typedef tVec3<int> Vec3i;

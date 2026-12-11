@@ -51,6 +51,7 @@ EditorLayer::EditorLayer()
 {
 	mEditorCamera = new VSGE::Camera;
 	mEditorCamera->SetFarPlane(5000);
+	mEditorCamera->SetFront(Vec3(1, 0, 0));
 	_this = this;
 
 	CameraState.cam_yaw = 0;

@@ -12,8 +12,8 @@ Camera::Camera() :
 			_farPlane(1000.f),
 			_fov(45.f),
 			_viewMask(MAX_INT64),
-			_front(1.f, 0.f, 0.f),
-			_up(0.f, 1.f, 0.f)
+			_front(Vec3::forward),
+			_up(Vec3::up)
 {
 
 }
@@ -156,7 +156,7 @@ void Camera::OnPreRender() {
 	// Apply direction
 	Quat rotation = _entity->GetAbsoluteRotation();
 	// Z-axis is front for camera
-	SetFront((rotation * Vec3(0, 0, 1)).GetNormalized());
+	SetFront((rotation * Vec3::forward).GetNormalized());
 }
 
 PostEffectsParams& Camera::GetPostEffectParams() {

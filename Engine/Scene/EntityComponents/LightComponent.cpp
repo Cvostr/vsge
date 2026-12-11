@@ -192,5 +192,5 @@ Mat4* LightsourceComponent::GetShadowcastMatrices(Camera* cam) {
 
 Vec3 LightsourceComponent::GetDirection() {
 	Quat rotation = _entity->GetAbsoluteRotation();
-	return (rotation * Vec3(0, 0, 1)).GetNormalized();
+	return (rotation * Vec3::forward).GetNormalized();
 }
