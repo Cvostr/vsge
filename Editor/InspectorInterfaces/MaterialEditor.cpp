@@ -3,19 +3,24 @@
 #include "ResourcePicker.hpp"
 #include <imgui.h>
 #include <Graphics/MaterialTemplateCache.hpp>
+#include <EditorLayers/EditorLayer.hpp>
 
 using namespace VSGE;
 
-void VSGEditor::DrawMaterialEditor(MaterialResource* material_resource) {
+void VSGEditor::DrawMaterialEditor(MaterialResource* material_resource) 
+{
+	EditorLayer* editorLayer = EditorLayer::Get();
 	MaterialTemplateCache* mtemplates = MaterialTemplateCache::Get();
 	Material* material = material_resource->GetMaterial();
 
+	// Load material, if it is unloaded
 	if (material_resource->IsUnloaded()) {
 		material_resource->Load();
 		return;
 	}
 
 	if (material_resource->IsReady()) {
+		// Prevent material from unloading, while editing it
 		material_resource->Use();
 		MaterialTemplate* _template = material->GetTemplate();
 		std::string current_template_name = "";
@@ -29,6 +34,7 @@ void VSGEditor::DrawMaterialEditor(MaterialResource* material_resource) {
 					current_template_name = mtemplate->GetName();
 					material->SetTemplate(current_template_name);
 					_template = material->GetTemplate();
+					editorLayer->MarkResourceEdited(material_resource);
 				}
 			}
 
@@ -40,8 +46,10 @@ void VSGEditor::DrawMaterialEditor(MaterialResource* material_resource) {
 
 		for (MaterialTexture* texture : material->GetTextures()) {
 			if (texture->_name[0] != '@') {
-				DrawResourcePicker(texture->_name.c_str(), texture->_resource, VSGE::RESOURCE_TYPE_TEXTURE, true);
-				material->SetTexture(texture->_name, texture->_resource);
+				if (DrawResourcePicker(texture->_name.c_str(), texture->_resource, VSGE::RESOURCE_TYPE_TEXTURE, true)) {
+					material->SetTexture(texture->_name, texture->_resource);
+					editorLayer->MarkResourceEdited(material_resource);
+				}
 			}
 		}
 
@@ -49,6 +57,7 @@ void VSGEditor::DrawMaterialEditor(MaterialResource* material_resource) {
 			if (param.name[0] != '@') {
 				if (DrawVariantInput(param.name, param.value)) {
 					material->SetParameter(param.name, param.value);
+					editorLayer->MarkResourceEdited(material_resource);
 				}
 			}
 		}

@@ -14,6 +14,8 @@ namespace VSGEditor {
 		bool _allow_empty_resource;
 		std::string searchStr;
 
+		bool _changed;
+
 		void DrawResourcePicker(VSGE::ResourceType resourceType);
 		void DrawScriptPicker();
 	public:
@@ -29,5 +31,7 @@ namespace VSGEditor {
 
 		void Show();
 		void OnDrawWindow();
+
+		bool IsChanged(VSGE::ResourceReference* reference);
 	};
 }

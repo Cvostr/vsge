@@ -55,7 +55,17 @@ namespace VSGE {
 			return *value;
 		}
 
+		/// <summary>
+		/// Calls OnStart() method
+		/// </summary>
 		void CallOnStart();
+		/// <summary>
+		/// Calls OnDestroy() method
+		/// </summary>
+		void CallOnDestroy();
+		/// <summary>
+		/// Calls OnUpdate() method
+		/// </summary>
 		void CallOnUpdate();
 		void CallOnTriggerStay(void* entity);
 		void CallOnTriggerEnter(void* entity);

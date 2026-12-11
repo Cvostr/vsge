@@ -75,8 +75,8 @@ void EntityScriptComponent::OnStart() {
 	_script_instance->CallOnStart();
 }
 
-void EntityScriptComponent::OnStop() {
-	_script_instance->Release();
+void EntityScriptComponent::OnDestroy() {
+	_script_instance->CallOnDestroy();
 }
 
 void EntityScriptComponent::OnUpdate() {

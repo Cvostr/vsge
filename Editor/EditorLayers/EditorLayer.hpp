@@ -40,6 +40,8 @@ namespace VSGEditor {
 		EditorCameraMode _camera_mode;
 		Project _project;
 
+		std::vector<VSGE::Resource*> _editedResources;
+
 		bool GetPickingRay(VSGE::Ray& result);
 		void RecompileScripts();
 	public:
@@ -69,6 +71,9 @@ namespace VSGEditor {
 
 		bool OpenProject(const Project& project);
 		Project& GetProject();
+
+		void MarkResourceEdited(VSGE::Resource* res);
+		void SaveEditedResources();
 
 		void fileEvent(const VSGE::FilesystemEvent& event);
 
