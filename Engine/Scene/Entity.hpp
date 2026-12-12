@@ -94,10 +94,15 @@ namespace VSGE {
 		/// <param name="active"></param>
 		void SetActive(bool active);
 		/// <summary>
-		/// Return whether entity is active.
+		/// Return whether entity is active on hierarchy level
 		/// </summary>
 		/// <returns></returns>
 		bool IsActive() const;
+		/// <summary>
+		/// Return whether this entity is marked as active
+		/// </summary>
+		/// <returns></returns>
+		bool IsActiveSelf() const;
 		/// <summary>
 		/// Set static/dynamic param of entity
 		/// </summary>

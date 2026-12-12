@@ -1,6 +1,7 @@
 #include "SceneSerialization.hpp"
 #include <string>
 #include <fstream>
+#include <stdexcept>
 #include <Core/Memory.hpp>
 #include <Core/FileLoader.hpp>
 
@@ -51,7 +52,7 @@ void SceneSerializer::SerializeBinary(byte** data, uint32& size) {
 void SceneSerializer::SerializeEntityBinary(Entity* ent, ByteSerialize& serializer) {
 	serializer.Serialize(ent->GetName());
 	serializer.Serialize(ent->GetGuid());
-	serializer.Serialize(ent->IsActive());
+	serializer.Serialize(ent->IsActiveSelf());
 	serializer.Serialize(ent->IsStatic());
 	serializer.Serialize(ent->GetViewMask());
 	//Write parent guid
@@ -189,7 +190,7 @@ void SceneSerializer::DeserializeEntityComponentBinary(Entity* ent, ByteSolver& 
 	IEntityComponent* component = CreateEntityComponent(component_id);
 	
 	if (component == nullptr)
-		return;
+		throw std::runtime_error("CreateEntityComponent not implemented for componentId = " + std::to_string(component_id));
 
 	component->SetEntity(ent);
 	component->Deserialize(solver);

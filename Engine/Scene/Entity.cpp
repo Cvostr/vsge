@@ -60,6 +60,10 @@ bool Entity::IsActive() const {
 	return _active && GetParent()->IsActive();
 }
 
+bool Entity::IsActiveSelf() const {
+	return _active;
+}
+
 void Entity::SetStatic(bool _static) {
 	this->_static = _static; 
 }

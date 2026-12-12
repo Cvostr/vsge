@@ -168,13 +168,12 @@ void InspectorWindow::DrawEntityContents()
 {
     bool IsActive = mShowingEntity->IsActive();
 	bool IsStatic = mShowingEntity->IsStatic();
-	bool IsStaticOld = IsStatic;
-    ImGui::Checkbox("Active", &IsActive);
-	ImGui::SameLine();
-	ImGui::Checkbox("Static", &IsStatic);
-    mShowingEntity->SetActive(IsActive);
 
-	if (IsStatic != IsStaticOld) {
+    if (ImGui::Checkbox("Active", &IsActive))
+		mShowingEntity->SetActive(IsActive);
+	
+	ImGui::SameLine();
+	if (ImGui::Checkbox("Static", &IsStatic)) {
 		// Static changed
 		if (mShowingEntity->GetChildrenCount() == 0 || !IsStatic)
 			mShowingEntity->SetStatic(IsStatic);
