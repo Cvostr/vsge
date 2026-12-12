@@ -166,11 +166,23 @@ void SetStaticRecursively(Entity* entity)
 
 void InspectorWindow::DrawEntityContents() 
 {
-    bool IsActive = mShowingEntity->IsActive();
+	bool IsHierarchyActive = mShowingEntity->IsActive();
+    bool IsActive = mShowingEntity->IsActiveSelf();
 	bool IsStatic = mShowingEntity->IsStatic();
 
-    if (ImGui::Checkbox("Active", &IsActive))
-		mShowingEntity->SetActive(IsActive);
+	// IsActive checkbox
+	{
+		if (IsHierarchyActive == false) {
+			ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().DisabledAlpha);
+		}
+
+		if (ImGui::Checkbox("Active", &IsActive))
+			mShowingEntity->SetActive(IsActive);
+
+		if (IsHierarchyActive == false) {
+			ImGui::PopStyleVar();
+		}
+	}
 	
 	ImGui::SameLine();
 	if (ImGui::Checkbox("Static", &IsStatic)) {
