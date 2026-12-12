@@ -67,6 +67,15 @@ namespace VSGE {
 		/// Calls OnUpdate() method
 		/// </summary>
 		void CallOnUpdate();
+		/// <summary>
+		/// Calls OnActivate() method on associated EntityScript
+		/// </summary>
+		void CallOnActivate();
+		/// <summary>
+		/// Calls OnDeactivate() method on associated EntityScript
+		/// </summary>
+		void CallOnDeactivate();
+
 		void CallOnTriggerStay(void* entity);
 		void CallOnTriggerEnter(void* entity);
 		void CallOnTriggerExit(void* entity);

@@ -83,8 +83,16 @@ void EntityScriptComponent::OnUpdate() {
 	_script_instance->CallOnUpdate();
 }
 
+void EntityScriptComponent::OnActivate() {
+	_script_instance->CallOnActivate();
+}
+
+void EntityScriptComponent::OnDeactivate() {
+	_script_instance->CallOnDeactivate();
+}
+
 void EntityScriptComponent::OnTriggerStay(Entity* entity) {
-	if(IsActive())
+	if (IsActive())
 		_script_instance->CallOnTriggerStay(entity);
 }
 

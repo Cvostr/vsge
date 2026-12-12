@@ -76,6 +76,8 @@ namespace VSGE {
 		/// Creates mono object and call constructor
 		/// </summary>
 		void Init();
+
+
 		/// <summary>
 		/// Calls OnCreate() on script class
 		/// </summary>
@@ -88,15 +90,23 @@ namespace VSGE {
 		/// Calls OnUpdate() on script class
 		/// </summary>
 		void OnUpdate();
+		/// <summary>
+		/// Calls on component or entity activation
+		/// </summary>
+		void OnActivate();
+		/// <summary>
+		/// Calls on component or entity deactivation
+		/// </summary>
+		void OnDeactivate();
+
+		void OnTriggerStay(Entity* entity);
+		void OnTriggerEnter(Entity* entity);
+		void OnTriggerExit(Entity* entity);
 
 		void OnScriptChanged(int step);
 
 		void Serialize(ByteSerialize& serializer);
 		void Deserialize(ByteSolver& solver);
-
-		void OnTriggerStay(Entity* entity);
-		void OnTriggerEnter(Entity* entity);
-		void OnTriggerExit(Entity* entity);
 
 		DEFINE_ENTITY_COMPONENT(ENTITY_COMPONENT_SCRIPT, "Script")
 	};

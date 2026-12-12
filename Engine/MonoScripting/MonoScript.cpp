@@ -141,6 +141,18 @@ void MonoScriptInstance::CallOnUpdate() {
         CallMethod(_update_method, nullptr);
 }
 
+void MonoScriptInstance::CallOnActivate() {
+    MonoMethod* method = GetMethod("OnActivate()");
+    if (method)
+        CallMethod(method, nullptr);
+}
+
+void MonoScriptInstance::CallOnDeactivate() {
+    MonoMethod* method = GetMethod("OnDeactivate()");
+    if (method)
+        CallMethod(method, nullptr);
+}
+
 void MonoScriptInstance::CallOnTriggerStay(void* entity) {
     void* args[1];
     args[0] = &entity;
