@@ -34,6 +34,16 @@ void IEntityComponent::SetActive(bool active)
 	_active = active;
 }
 
+void IEntityComponent::OnRemove()
+{
+	bool entityActive = _entity->IsActive();
+
+	if (_active && entityActive)
+		OnDeactivate();
+
+	OnDestroy();
+}
+
 bool IEntityComponent::IsActive() const { 
 	return _active; 
 }

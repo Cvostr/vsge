@@ -195,6 +195,7 @@ void Entity::Destroy() {
 	while (GetChildrenCount() > 0) {
 		_children[0]->Destroy();
 	}
+
 	// Destroy all entity components
 	RemoveAllComponents();
 
@@ -204,7 +205,8 @@ void Entity::Destroy() {
 		auto script = _scripts[0];
 		auto it = std::remove(_scripts.begin(), _scripts.end(), script);
 		_scripts.pop_back();
-		script->OnDestroy();
+
+		script->OnRemove();
 		SAFE_RELEASE(script)
 	}
 
@@ -238,7 +240,7 @@ void Entity::RemoveComponent(IEntityComponent* component)
 		if (HasComponent(component)) {
 			tComponentList::iterator it = std::remove(_components.begin(), _components.end(), component);
 			_components.pop_back();
-			component->OnDestroy();
+			component->OnRemove();
 		}
 	}
 }
@@ -265,7 +267,7 @@ void Entity::RemoveScript(EntityScriptComponent* script) {
 	auto it = std::remove(_scripts.begin(), _scripts.end(), script);
 	if (it != _scripts.end()) {
 		_scripts.pop_back();
-		script->OnDestroy();
+		script->OnRemove();
 	}
 }
 

@@ -63,6 +63,8 @@ namespace VSGE {
 		/// </summary>
 		virtual void OnDeactivate() {}
 
+		void OnRemove();
+
 		virtual void Serialize(ByteSerialize& serializer) {}
 		virtual void Deserialize(ByteSolver& solver) {}
 
