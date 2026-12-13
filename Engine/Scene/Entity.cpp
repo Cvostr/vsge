@@ -253,6 +253,22 @@ void Entity::RemoveAllComponents()
 	}
 }
 
+void Entity::AddScript(EntityScriptComponent* script) {
+	script->SetEntity(this);
+	_scripts.push_back(script);
+}
+
+void Entity::RemoveScript(EntityScriptComponent* script) {
+	if (!script)
+		return;
+
+	auto it = std::remove(_scripts.begin(), _scripts.end(), script);
+	if (it != _scripts.end()) {
+		_scripts.pop_back();
+		script->OnDestroy();
+	}
+}
+
 const Vec3& Entity::GetPosition() const { 
 	return _position; 
 }
@@ -453,20 +469,6 @@ IEntityComponent** Entity::GetComponents() {
 
 EntityScriptComponent** Entity::GetScripts() {
 	return _scripts.data();
-}
-
-void Entity::AddScript(EntityScriptComponent* script) {
-	script->SetEntity(this);
-	_scripts.push_back(script);
-}
-
-void Entity::RemoveScript(EntityScriptComponent* script) {
-	if (!script)
-		return;
-
-	auto it = std::remove(_scripts.begin(), _scripts.end(), script);
-	_scripts.pop_back();
-	script->OnDestroy();
 }
 
 Entity* Entity::Duplicate()

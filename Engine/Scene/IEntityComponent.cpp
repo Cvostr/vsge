@@ -20,11 +20,14 @@ IEntityComponent::IEntityComponent() :
 	_entity(nullptr)
 {}
 
-void IEntityComponent::SetActive(bool active) {
-	if (active && !_active) {
+void IEntityComponent::SetActive(bool active) 
+{
+	bool entityActive = _entity->IsActive();
+
+	if (active && !_active && entityActive) {
 		OnActivate();
 	}
-	if (!active && _active) {
+	else if (!active && entityActive && _active) {
 		OnDeactivate();
 	}
 

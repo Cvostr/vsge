@@ -30,8 +30,8 @@ void VSGEditor::DrawScriptComponent(VSGE::EntityScriptComponent* esc, uint32 ind
 	if (ImGui::BeginPopup(header.c_str()))
 	{
 		bool active = esc->IsActive();
-		ImGui::MenuItem("Active", NULL, &active);
-		esc->SetActive(active);
+		if (ImGui::MenuItem("Active", NULL, &active))
+			esc->SetActive(active);
 
 		if (ImGui::MenuItem("Remove component"))
 			removeComponent = true;

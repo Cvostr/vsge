@@ -76,8 +76,8 @@ void InspectorWindow::DrawComponent() {
 		if (ImGui::BeginPopup(T::GetTypeStringStatic().c_str()))
 		{
 			bool active = component->IsActive();
-			ImGui::MenuItem("Active", NULL, &active);
-			component->SetActive(active);
+			if (ImGui::MenuItem("Active", NULL, &active))
+				component->SetActive(active);
 
 			if (ImGui::MenuItem("Remove component"))
 				removeComponent = true;
