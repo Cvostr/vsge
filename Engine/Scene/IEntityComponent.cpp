@@ -44,6 +44,19 @@ void IEntityComponent::OnRemove()
 	OnDestroy();
 }
 
+void IEntityComponent::OnEntityStatusChange(bool old, bool actual)
+{
+	if (_active == false)
+		return;
+
+	if (old == false && actual == true) {
+		OnActivate();
+	}
+	else if (old == true && actual == false) {
+		OnDeactivate();
+	}
+}
+
 bool IEntityComponent::IsActive() const { 
 	return _active; 
 }

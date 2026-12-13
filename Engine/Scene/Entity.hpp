@@ -47,6 +47,7 @@ namespace VSGE {
 		Mat4 _worldTransform;
 
 		Entity* DuplicateInternal();
+		void HandleActiveStatusChange(bool old, bool current);
 	public:
 
 		Entity() :	_parent(nullptr),
@@ -134,7 +135,7 @@ namespace VSGE {
 		/// <param name="viewMask"></param>
 		void SetViewMask(ViewMask viewMask);
 		/// <summary>
-		/// Add new child to this entity
+		/// Add new child to this entity, removing from old parent
 		/// </summary>
 		/// <param name="entityToAdd">- pointer to new child</param>
 		void AddChild(Entity* entityToAdd, bool retransform = true);

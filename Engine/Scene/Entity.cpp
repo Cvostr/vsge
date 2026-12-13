@@ -50,8 +50,14 @@ bool Entity::IsDescedant(Entity* entity) const {
 	return false;
 }
 
-void Entity::SetActive(bool active) {
+void Entity::SetActive(bool active) 
+{
+	bool parentActive = _parent != nullptr ? _parent->IsActive() : true;
+	bool oldActive = _active;
+
 	_active = active; 
+
+	HandleActiveStatusChange(oldActive && parentActive, active && parentActive);
 }
 
 bool Entity::IsActive() const {
@@ -525,6 +531,24 @@ Entity* Entity::DuplicateInternal()
 	}
 
 	return new_entity;
+}
+
+void Entity::HandleActiveStatusChange(bool old, bool current)
+{
+	if (old == current)
+		return;
+
+	for (auto component : _components) {
+		component->OnEntityStatusChange(old, current);
+	}
+
+	for (auto script : _scripts) {
+		script->OnEntityStatusChange(old, current);
+	}
+
+	for (auto child : _children) {
+		child->HandleActiveStatusChange(old, current);
+	}
 }
 
 void Entity::ToPrefab(byte** out, uint32& size) {

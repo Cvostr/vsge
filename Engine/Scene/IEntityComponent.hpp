@@ -63,8 +63,6 @@ namespace VSGE {
 		/// </summary>
 		virtual void OnDeactivate() {}
 
-		void OnRemove();
-
 		virtual void Serialize(ByteSerialize& serializer) {}
 		virtual void Deserialize(ByteSolver& solver) {}
 
@@ -91,6 +89,9 @@ namespace VSGE {
 		/// </summary>
 		/// <returns></returns>
 		Entity* GetEntity() const;
+
+		void OnRemove();
+		void OnEntityStatusChange(bool old, bool actual);
 	protected:
 		bool _active;
 		Entity* _entity;
