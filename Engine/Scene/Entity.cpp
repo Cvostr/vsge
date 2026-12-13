@@ -525,8 +525,8 @@ Entity* Entity::DuplicateInternal()
 	}
 
 	// Duplicate children
-	for (uint32 child_i = 0; child_i < _children.size(); child_i ++) {
-		Entity* new_child = _children[child_i]->DuplicateInternal();
+	for (auto child : _children) {
+		Entity* new_child = child->DuplicateInternal();
 		new_entity->AddChild(new_child, false);
 	}
 
