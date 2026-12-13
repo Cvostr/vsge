@@ -118,18 +118,26 @@ void Entity::RemoveChild(Entity* entityToRemove) {
 	}
 }
 
-void Entity::AddChild(Entity* entityToAdd, bool retransform) {
-	if (entityToAdd) {
-		if (!HasChild(entityToAdd)) {
-			//Check, if child already has parent
-			if (entityToAdd->GetParent()) {
-				//make entity orphan
-				entityToAdd->GetParent()->RemoveChild(entityToAdd);
+void Entity::AddChild(Entity* entityToAdd, bool retransform)
+{
+	bool oldParentActive = true;
+	bool newParentActive = IsActive();
+
+	if (entityToAdd)
+	{
+		if (!HasChild(entityToAdd))
+		{
+			Entity* oldParent = entityToAdd->GetParent();
+			// Check, if child already has parent
+			if (oldParent) {
+				// make entity orphan
+				oldParent->RemoveChild(entityToAdd);
+				oldParentActive = oldParent->IsActive();
 			}
-			//Add entity to new parent
+			// Add entity to new parent
 			_children.push_back(entityToAdd);
 			entityToAdd->SetParent(this);
-			//retransform entity
+			// Retransform entity
 			if (retransform) {
 				UpdateTransformMatrices();
 				entityToAdd->UpdateTransformMatrices();
@@ -140,6 +148,9 @@ void Entity::AddChild(Entity* entityToAdd, bool retransform) {
 				entityToAdd->SetRotation(GetRotationFromQuat(new_transform_mat));
 			}
 		}
+
+		// Perform actions on Components & Scripts after possible Active status change
+		entityToAdd->HandleActiveStatusChange(oldParentActive && entityToAdd->IsActiveSelf(), entityToAdd->IsActiveSelf() && newParentActive);
 	}
 }
 
