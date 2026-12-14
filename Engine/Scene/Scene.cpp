@@ -183,15 +183,6 @@ void Scene::CallOnStart(Entity* entity) {
 	}
 }
 
-void Scene::CallOnUpdate(Entity* entity) {
-	entity->CallOnUpdate();
-
-	uint32 children_count = entity->GetChildrenCount();
-	for (uint32 child_i = 0; child_i < children_count; child_i++) {
-		CallOnUpdate(entity->GetChildren()[child_i]);
-	}
-}
-
 void Scene::CallOnStop(Entity* entity) {
 	entity->CallOnStop();
 
@@ -263,7 +254,7 @@ void Scene::Update()
 {
 	if (IsSceneRunning()) 
 	{
-		CallOnUpdate(GetRootEntity());
+		GetRootEntity()->CallOnUpdate();
 	}
 
 	// Destroy all objects, which was queued for removal during upper call

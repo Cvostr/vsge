@@ -373,7 +373,13 @@ void Entity::CallOnStart() {
 			script->OnStart();
 	}
 }
-void Entity::CallOnUpdate() {
+
+void Entity::CallOnUpdate() 
+{
+	// We can just check self active flag, because this function is recursive
+	if (_active == false)
+		return; 
+
 	for (auto component : _components) {
 		if (component->IsActive())
 			component->OnUpdate();
@@ -383,7 +389,12 @@ void Entity::CallOnUpdate() {
 		if (script->IsActive())
 			script->OnUpdate();
 	}
+
+	for (Entity* child : _children) {
+		child->CallOnUpdate();
+	}
 }
+
 void Entity::CallOnStop() {
 	for (auto component : _components) {
 		if (component->IsActive())

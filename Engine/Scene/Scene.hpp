@@ -27,7 +27,6 @@ namespace VSGE {
 		SceneState _state;
 
 		void CallOnStart(Entity* entity);
-		void CallOnUpdate(Entity* entity);
 		void CallOnStop(Entity* entity);
 		void Destroy();
 	public:
