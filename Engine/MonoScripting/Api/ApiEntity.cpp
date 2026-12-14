@@ -1,3 +1,4 @@
+#include "ApiConstructors.hpp"
 #include "ApiBindings.hpp"
 #include "ApiEntity.hpp"
 #include <MonoScripting/MonoScriptingLayer.hpp>
@@ -15,6 +16,15 @@
 
 using namespace VSGE;
 
+MonoObject* VSGE::MakeEntity(MonoClass* entityClass, Entity* entity)
+{
+	MonoObject* obj = mono_object_new(MonoScriptingLayer::Get()->GetDomain(), entityClass);
+	MonoClassField* fieldDesc = mono_class_get_field_from_name(entityClass, "handle");
+	mono_field_set_value(obj, fieldDesc, &entity);
+
+	return obj;
+}
+
 static void* GetParent(Entity* ptr) {
 	return ptr->GetParent();
 }
@@ -27,13 +37,19 @@ static void RemoveChild(Entity* ptr, Entity* child) {
 	ptr->RemoveChild(child);
 }
 
-static MonoArray* GetChildren(void* ptr) {
-	Entity* ent = ((Entity*)ptr);
-	MonoArray* result = mono_array_new(MonoScriptingLayer::Get()->GetDomain(), mono_get_uint64_class(), ent->GetChildrenCount());
-	for (int32 c_i = 0; c_i < (int32)ent->GetChildrenCount(); c_i ++) {
-		uint64 child = (uint64)ent->GetChildren()[c_i];
-		mono_array_set(result, uint64, c_i, child);
+static MonoArray* GetChildren(Entity* ent) 
+{
+	MonoClass* entityClass = MonoScriptingLayer::Get()->GetScriptsBlob()->GetApiClass("Entity");
+	
+	MonoArray* result = mono_array_new(MonoScriptingLayer::Get()->GetDomain(), entityClass, ent->GetChildrenCount());
+
+	for (int32 c_i = 0; c_i < (int32) ent->GetChildrenCount(); c_i ++) 
+	{
+		Entity* child = ent->GetChildren()[c_i];
+		MonoObject* entityObject = MakeEntity(entityClass, child);
+		mono_array_setref(result, c_i, entityObject);
 	}
+
 	return result;
 }
 

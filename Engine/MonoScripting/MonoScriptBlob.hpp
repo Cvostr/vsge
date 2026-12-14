@@ -32,6 +32,8 @@ namespace VSGE {
 		MonoClassDesc* GetMonoClassDesc(const std::string& class_name, const std::string& namespace_name = "");
 		const std::vector<MonoClassDesc*>& GetClassesDescs() const;
 
+		MonoClass* GetApiClass(const std::string& className);
+
 		/// <summary>
 		/// Just reset all internal pointers to Assembly, Image, ApiImage to NULL
 		/// Because all associated resources are released by mono_domain_unload

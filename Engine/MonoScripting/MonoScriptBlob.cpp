@@ -140,3 +140,8 @@ MonoImage* MonoScriptBlob::GetDependencyImage(const char* targetAssemblyName)
 
 	return nullptr;
 }
+
+MonoClass* MonoScriptBlob::GetApiClass(const std::string& className)
+{
+	return mono_class_from_name(m_ApiImage, "", className.c_str());
+}
