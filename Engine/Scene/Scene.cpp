@@ -148,26 +148,6 @@ Entity* Scene::AddFromPrefab(byte* data, uint32 size)
 	return rootNewEntity;
 }
 
-AudioListenerComponent* Scene::GetAudioListener(Entity* ent) {
-	if (ent == nullptr)
-		ent = _rootEntity;
-
-	AudioListenerComponent* listener = ent->GetComponent<AudioListenerComponent>();
-
-	if (listener)
-		return listener;
-	else
-		for (uint32 child_i = 0; child_i < ent->GetChildrenCount(); child_i++) {
-			listener = GetAudioListener(ent->GetChildren()[child_i]);
-
-			if (listener)
-				return listener;
-		}
-
-
-	return listener;
-}
-
 AABB Scene::GetSceneBoundingBox() {
 	if(_rootEntity)
 		return _rootEntity->GetAABB();

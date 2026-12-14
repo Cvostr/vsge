@@ -10,10 +10,11 @@ namespace VSGE {
 
 		}
 
-		bool IsWorking();
+		bool TryAcquire();
 
 		void OnUpdate();
 		void OnDestroy();
+		void OnDeactivate();
 
 		DEFINE_ENTITY_COMPONENT(ENTITY_COMPONENT_AUDIO_LISTENER, "Audio Listener")
 	};

@@ -83,12 +83,6 @@ namespace VSGE {
 		/// <param name="size">- prefab data size</param>
 		Entity* AddFromPrefab(byte* data, uint32 size);
 		/// <summary>
-		/// Get AudioListener
-		/// </summary>
-		/// <param name="ent"></param>
-		/// <returns></returns>
-		AudioListenerComponent* GetAudioListener(Entity* ent = nullptr);
-		/// <summary>
 		/// Get environment settings of this scene
 		/// </summary>
 		/// <returns></returns>

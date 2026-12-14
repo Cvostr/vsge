@@ -2,8 +2,11 @@
 #include <Scene/Entity.hpp>
 #include <Scene/Scene.hpp>
 #include <Audio/AudioLayer.hpp>
+#include <Core/Logger.hpp>
 
 using namespace VSGE;
+
+static AudioListenerComponent* __mainListener = nullptr;
 
 void AudioListenerComponent::OnUpdate() 
 {
@@ -11,8 +14,10 @@ void AudioListenerComponent::OnUpdate()
 	if (!audio)
 		return;
 
-	if (!IsWorking())
+	if (!TryAcquire()) {
+		Logger::Log(LogType::LOG_TYPE_DEBUG) << "There are more than 1 AudioListeners in scene. Active = " + __mainListener->GetEntity()->GetName() + "\n";
 		return;
+	}
 
 	// Base UP vector
 	// TODO: calculate actual
@@ -28,9 +33,19 @@ void AudioListenerComponent::OnUpdate()
 	audio->SetListenerOrientation(front, up);
 }
 
-void AudioListenerComponent::OnDestroy() {
-	AudioLayer* audio = AudioLayer::Get();
+void AudioListenerComponent::OnDeactivate()
+{
+	OnDestroy();
+}
 
+void AudioListenerComponent::OnDestroy() 
+{
+	if (__mainListener != this)
+		return;
+
+	__mainListener = nullptr;
+
+	AudioLayer* audio = AudioLayer::Get();
 	if (!audio)
 		return;
 
@@ -39,7 +54,14 @@ void AudioListenerComponent::OnDestroy() {
 	audio->SetListenerVolume(1.f);
 }
 
-bool AudioListenerComponent::IsWorking() {
-	AudioListenerComponent* listener = GetEntity()->GetScene()->GetAudioListener();
-	return this == listener;
+bool AudioListenerComponent::TryAcquire() {
+	if (__mainListener == this)
+		return true;
+
+	if (__mainListener == nullptr) {
+		__mainListener = this;
+		return true;
+	}
+
+	return false;
 }

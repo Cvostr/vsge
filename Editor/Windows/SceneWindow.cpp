@@ -24,6 +24,25 @@ SceneWindow::SceneWindow() {
     _entityRemoved = false;
 }
 
+AudioListenerComponent* GetAudioListener(Entity* ent) 
+{
+    AudioListenerComponent* listener = ent->GetComponent<AudioListenerComponent>();
+
+    if (listener)
+        return listener;
+    else 
+    {
+        for (uint32 child_i = 0; child_i < ent->GetChildrenCount(); child_i++) 
+        {
+            listener = GetAudioListener(ent->GetChildren()[child_i]);
+            if (listener)
+                return listener;
+        }
+    }
+
+    return listener;
+}
+
 void SceneWindow::OnDrawWindow() {
     Scene* scene = SceneLayer::Get()->GetMainScene();
     
@@ -94,11 +113,12 @@ void SceneWindow::OnDrawWindow() {
                     Entity* newEntity = scene->AddNewEntity("Camera");
                     Camera* cam = newEntity->AddComponent<Camera>();
 
-                    AudioListenerComponent* listener = newEntity->GetScene()->GetAudioListener();
+                    // Add AudioListener if it does not present in scene
+                    Entity* root = newEntity->GetScene()->GetRootEntity();
+                    AudioListenerComponent* listener = GetAudioListener(root);
                     if (!listener) {
                         newEntity->AddComponent<AudioListenerComponent>();
                     }
-
                 }
                 ImGui::EndMenu();
             }
