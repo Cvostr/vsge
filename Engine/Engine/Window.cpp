@@ -29,9 +29,9 @@ void VSGE::Window::SetPosition(int32 posX, int32 posY) {
 	mWindowPosY = posY;
 }
 
-void VSGE::Window::SetWindowTitle(BaseString title) {
+void VSGE::Window::SetWindowTitle(const std::string& title) {
 	if (mWindow)
-		SDL_SetWindowTitle(mWindow, title);
+		SDL_SetWindowTitle(mWindow, title.c_str());
 }
 
 void VSGE::Window::SetWindowMode(WindowMode mode) {
@@ -104,7 +104,7 @@ int32 VSGE::Window::GetWindowPositionY() {
     return mWindowPosY; 
 }
 
-void VSGE::Window::CreateWindow(int32 width, int32 height, BaseString title) {
+void VSGE::Window::CreateWindow(int32 width, int32 height, const std::string& title) {
     mWindowWidth = width;
     mWindowHeight = height;
 
@@ -126,7 +126,7 @@ void VSGE::Window::CreateWindow(int32 width, int32 height, BaseString title) {
         if (desc.graphicsApi == GRAPHICS_API_VULKAN)
             winMode = SDL_WINDOW_VULKAN;
         
-        mWindow = SDL_CreateWindow(title, mWindowPosX, mWindowPosY, width, height, winMode); //Create window
+        mWindow = SDL_CreateWindow(title.c_str(), mWindowPosX, mWindowPosY, width, height, winMode); //Create window
     }
 }
 

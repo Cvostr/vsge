@@ -33,10 +33,6 @@ public class Entity : InternalObject {
         i_AddChild(handle, entity.handle);
     }
 
-    public void RemoveChild(Entity entity) {
-        i_RemoveChild(handle, entity.handle);
-    }
-
     public Entity[] GetChildren() 
     {
         return i_GetChildren(handle);
@@ -107,9 +103,6 @@ public class Entity : InternalObject {
 
     [MethodImpl(MethodImplOptions.InternalCall)]
     private static extern void i_AddChild(ulong handle, ulong child_handle);
-
-    [MethodImpl(MethodImplOptions.InternalCall)]
-    private static extern void i_RemoveChild(ulong handle, ulong child_handle);
 
     [MethodImpl(MethodImplOptions.InternalCall)]
     private static extern Entity[] i_GetChildren(ulong handle);

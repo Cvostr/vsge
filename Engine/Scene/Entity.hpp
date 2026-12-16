@@ -140,7 +140,8 @@ namespace VSGE {
 		/// <param name="entityToAdd">- pointer to new child</param>
 		void AddChild(Entity* entityToAdd, bool retransform = true);
 		/// <summary>
-		/// Remove child from this entity
+		/// Remove child from this entity. FOR INTERNAL USE ONLY!!!
+		/// Consider making it private
 		/// </summary>
 		/// <param name="entityToRemove">- pointer to child entity to remove</param>
 		void RemoveChild(Entity* entityToRemove);

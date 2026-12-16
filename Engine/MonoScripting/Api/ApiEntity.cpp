@@ -33,10 +33,6 @@ static void AddChild(Entity* ptr, Entity* child) {
 	ptr->AddChild(child);
 }
 
-static void RemoveChild(Entity* ptr, Entity* child) {
-	ptr->RemoveChild(child);
-}
-
 static MonoArray* GetChildren(Entity* ent) 
 {
 	MonoClass* entityClass = MonoScriptingLayer::Get()->GetScriptsBlob()->GetApiClass("Entity");
@@ -177,7 +173,6 @@ MonoObject* GetScript(Entity* ptr, MonoString* scriptClassName)
 void VSGE::BindEntityApi() {
 	MonoScriptingLayer::AddInternalCall("Entity::i_GetParent(ulong)", GetParent);
 	MonoScriptingLayer::AddInternalCall("Entity::i_AddChild(ulong,ulong)", AddChild);
-	MonoScriptingLayer::AddInternalCall("Entity::i_RemoveChild(ulong,ulong)", RemoveChild);
 	MonoScriptingLayer::AddInternalCall("Entity::i_GetChildren(ulong)", GetChildren);
 	MonoScriptingLayer::AddInternalCall("Entity::i_GetScene(ulong)", GetScene);
 	MonoScriptingLayer::AddInternalCall("Entity::i_GetAABB(ulong)", GetAABB);
