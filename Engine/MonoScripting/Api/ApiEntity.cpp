@@ -170,6 +170,31 @@ MonoObject* GetScript(Entity* ptr, MonoString* scriptClassName)
 	return nullptr;
 }
 
+MonoObject* AddScript(Entity* ptr, MonoString* scriptClassName)
+{
+	char* pName = mono_string_to_utf8(scriptClassName);
+	std::string className = std::string(pName);
+	mono_free(pName);
+
+	// Check, if this class exists
+	MonoScriptBlob* blob = MonoScriptingLayer::Get()->GetScriptsBlob();
+	MonoClassDesc* classDesc = blob->GetMonoClassDesc(className);
+	if (classDesc == nullptr)
+		return nullptr;
+
+	// Class exists, we can construct script component
+	EntityScriptComponent* scriptComponent = new EntityScriptComponent;
+	scriptComponent->SetClassName(className);
+	ptr->AddScript(scriptComponent);
+
+	// Create EntityScript instance
+	scriptComponent->Init();
+	// Call OnStart() on it
+	scriptComponent->OnStart();
+
+	return scriptComponent->GetInstance()->GetObject();
+}
+
 void VSGE::BindEntityApi() {
 	MonoScriptingLayer::AddInternalCall("Entity::i_GetParent(ulong)", GetParent);
 	MonoScriptingLayer::AddInternalCall("Entity::i_AddChild(ulong,ulong)", AddChild);
@@ -193,4 +218,5 @@ void VSGE::BindEntityApi() {
 
 	MonoScriptingLayer::AddInternalCall("Entity::WComponent(ulong,int,int)", WComponent);
 	MonoScriptingLayer::AddInternalCall("Entity::i_GetScript(ulong,string)", GetScript);
+	MonoScriptingLayer::AddInternalCall("Entity::i_AddScript(ulong,string)", AddScript);
 }

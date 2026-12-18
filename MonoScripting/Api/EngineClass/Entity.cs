@@ -92,8 +92,14 @@ public class Entity : InternalObject {
         return result;
     }
 
-    public T GetScript<T>() {
+    public T GetScript<T>() 
+    {
         return (T)((object)i_GetScript(handle, typeof(T).Name));
+    }
+
+    public T AddScript<T>()
+    {
+        return (T)((object)i_AddScript(handle, typeof(T).Name));
     }
 
     //INTERNALS
@@ -151,4 +157,7 @@ public class Entity : InternalObject {
 
     [MethodImpl(MethodImplOptions.InternalCall)]
     private static extern EntityScript i_GetScript(ulong handle, string type);
+
+    [MethodImpl(MethodImplOptions.InternalCall)]
+    private static extern EntityScript i_AddScript(ulong handle, string type);
 }
