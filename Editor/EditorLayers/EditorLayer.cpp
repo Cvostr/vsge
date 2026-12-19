@@ -540,9 +540,20 @@ void EditorLayer::fileEvent(const FilesystemEvent& event)
 	Mpi::FilesystemWatcherEvent fwe = event.getFilesystemWatcherEvent();
 	std::string fileAbsPath = fwe.getFile().getAbsolutePath();
 
-	if (fwe.getAction() == FILESYSTEM_ACTION_MODIFY) {
-		if (MonoScriptStorage::Get()->GetScriptWithFilePath(fileAbsPath))
+	if (fwe.getAction() == FILESYSTEM_ACTION_MODIFY) 
+	{
+		Resource* res = ResourceCache::Get()->GetResourceWithFilePath(fileAbsPath);
+		if (res != nullptr)
+		{
+			// Reset size to 0, if length of resource file changed
+			// size 0 means "whole size of a file"
+			DataDescription resDesc = res->GetDataDescription();
+			resDesc.size = 0;
+			res->SetDataDescription(resDesc);
+		}
+		else if (MonoScriptStorage::Get()->GetScriptWithFilePath(fileAbsPath)) {
 			RecompileScripts();
+		}
 	}
 	if (fwe.getAction() == FILESYSTEM_ACTION_CREATE) 
 	{
