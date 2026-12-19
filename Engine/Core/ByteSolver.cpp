@@ -19,17 +19,34 @@ void ByteSolver::Copy(void* dest, uint32 size)
 	mOffset += size;
 }
 
-std::string ByteSolver::ReadNextString() {
-	std::string result;
-	byte* bt = mBytes + mOffset;
-	while (*bt != '\0') {
-		result.push_back(*bt);
-		bt++;
-		mOffset++;
+std::string ByteSolver::ReadNextString() 
+{
+	if (mOffset >= mSize) {
+		throw std::runtime_error("ByteSolver: offset " + std::to_string(mOffset) +
+			" is greater or equal to size " + std::to_string(mSize)
+		);
 	}
-	mOffset++;
 
-	return result;
+	// how many bytes remain?
+	size_t remaining = mSize - mOffset;
+
+	byte* startPtr = mBytes + mOffset;
+	// Find first 0 string terminator
+	void* zeroPtr = memchr(startPtr, '\0', remaining);
+
+	if (zeroPtr == nullptr) {
+		// All strings should be terminated
+		// Something is wrong
+		throw std::runtime_error("ByteSolver: String terminator is missing on end of stream");
+	}
+
+	// length of resulting string
+	std::size_t len = static_cast<byte*>(zeroPtr) - startPtr;
+
+	// move cursor
+	mOffset += len + 1;
+
+	return std::string((char*)startPtr, len);
 }
 
 bool ByteSolver::end() const
