@@ -18,6 +18,11 @@ public struct Color{
         this.a = 1;
     }
 
+    public override string ToString()
+    {
+        return $"rgba({r}, {g}, {b}, {a})";
+    }
+
     public float r;
     public float g;
     public float b;

@@ -84,9 +84,13 @@ public class Entity : InternalObject {
         WComponent(handle, component_type, 2);
     }
 
-    public T GetComponent<T>() where T : new() {
+    public T GetComponent<T>() where T : new() 
+    {
         int component_type = IEntityComponent.GetComponentID<T>();
         ulong ptr = WComponent(handle, component_type, 3);
+        if (ptr == 0)
+            return default(T);
+
         T result = new T();
         ((InternalObject)(object)result).SetHandle(ptr);
         return result;
