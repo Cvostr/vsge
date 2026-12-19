@@ -25,7 +25,7 @@ void SetConsoleColor(int color) {
 }
 
 void PrintText(std::string text) {
-	printf(text.c_str());
+	printf("%s", text.c_str());
 }
 
 void Logger::PrintPrefix(LogType type)
