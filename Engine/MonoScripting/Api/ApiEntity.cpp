@@ -1,6 +1,5 @@
 #include "ApiConstructors.hpp"
 #include "ApiBindings.hpp"
-#include "ApiEntity.hpp"
 #include <MonoScripting/MonoScriptingLayer.hpp>
 #include <Scene/EntityComponents/MeshComponent.hpp>
 #include <Scene/EntityComponents/MaterialComponent.hpp>
@@ -108,47 +107,36 @@ static Entity* Duplicate(Entity* ptr) {
 	return ptr->Duplicate();
 }
 
-static void* WComponent(void* ptr, int type, int action) {
-	Entity* ent = (Entity*)ptr;
-	switch (type) {
-	case ENTITY_COMPONENT_MATERIAL:
-		return _WComponent<MaterialComponent>(ent, action);
-		break;
-	case ENTITY_COMPONENT_MESH:
-		return _WComponent<MeshComponent>(ent, action);
-		break;
-	case ENTITY_COMPONENT_ANIMATOR:
-		return _WComponent<AnimatorComponent>(ent, action);
-		break;
-	case ENTITY_COMPONENT_LIGHTSOURCE:
-		return _WComponent<LightsourceComponent>(ent, action);
-		break;
-	case ENTITY_COMPONENT_AUDIO_SOURCE:
-		return _WComponent<AudioSourceComponent>(ent, action);
-		break;
-	case ENTITY_COMPONENT_RIGIDBODY:
-		return _WComponent<RigidBodyComponent>(ent, action);
-		break;
-	case ENTITY_COMPONENT_COLLIDER:
-		return _WComponent<ColliderComponent>(ent, action);
-		break;
-	case ENTITY_COMPONENT_CAMERA:
-		return _WComponent<Camera>(ent, action);
-		break;
-	case ENTITY_COMPONENT_PARTICLE_EMITTER:
-		return _WComponent<ParticleEmitterComponent>(ent, action);
-		break;
-	case ENTITY_COMPONENT_TERRAIN:
-		return _WComponent<TerrainComponent>(ent, action);
-		break;
-	case ENTITY_COMPONENT_CHARACTER_CONTROLLER:
-		return _WComponent<CharacterControllerComponent>(ent, action);
-		break;
-	case ENTITY_COMPONENT_ENV_PROBE:
-		return _WComponent<LightProbeComponent>(ent, action);
-		break;
+static IEntityComponent* GetComponent(Entity* ent, EntityComponentType type)
+{
+	for (uint32 i = 0; i < ent->GetComponentsCount(); i++)
+	{
+		IEntityComponent* component = ent->GetComponents()[i];
+		if (component->GetType() == type)
+			return component;
 	}
+
 	return nullptr;
+}
+
+static IEntityComponent* AddComponent(Entity* ent, EntityComponentType type)
+{
+	IEntityComponent* component = CreateEntityComponent(type);
+	ent->AddComponent(component);
+	return component;
+}
+
+static void RemoveComponent(Entity* ent, EntityComponentType type)
+{
+	for (uint32 i = 0; i < ent->GetComponentsCount(); i++)
+	{
+		IEntityComponent* component = ent->GetComponents()[i];
+		if (component->GetType() == type)
+		{
+			ent->RemoveComponent(component);
+			delete component;
+		}
+	}
 }
 
 MonoObject* GetScript(Entity* ptr, MonoString* scriptClassName) 
@@ -216,7 +204,10 @@ void VSGE::BindEntityApi() {
 
 	MonoScriptingLayer::AddInternalCall("Entity::i_Duplicate(ulong)", Duplicate);
 
-	MonoScriptingLayer::AddInternalCall("Entity::WComponent(ulong,int,int)", WComponent);
+	MonoScriptingLayer::AddInternalCall("Entity::i_RemoveComponent(ulong,int)", RemoveComponent);
+	MonoScriptingLayer::AddInternalCall("Entity::i_GetComponent(ulong,int)", GetComponent);
+	MonoScriptingLayer::AddInternalCall("Entity::i_AddComponent(ulong,int)", AddComponent);
+
 	MonoScriptingLayer::AddInternalCall("Entity::i_GetScript(ulong,string)", GetScript);
 	MonoScriptingLayer::AddInternalCall("Entity::i_AddScript(ulong,string)", AddScript);
 }

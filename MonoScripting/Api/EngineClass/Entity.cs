@@ -75,19 +75,19 @@ public class Entity : InternalObject {
     }
 
     public void AddComponent<T>() {
-        int component_type = IEntityComponent.GetComponentID<T>();
-        WComponent(handle, component_type, 1);
+        int componentType = IEntityComponent.GetComponentID<T>();
+        i_AddComponent(handle, componentType);
     }
 
     public void RemoveComponent<T>() {
-        int component_type = IEntityComponent.GetComponentID<T>();
-        WComponent(handle, component_type, 2);
+        int componentType = IEntityComponent.GetComponentID<T>();
+        i_RemoveComponent(handle, componentType);
     }
 
     public T GetComponent<T>() where T : new() 
     {
-        int component_type = IEntityComponent.GetComponentID<T>();
-        ulong ptr = WComponent(handle, component_type, 3);
+        int componentType = IEntityComponent.GetComponentID<T>();
+        ulong ptr = i_GetComponent(handle, componentType);
         if (ptr == 0)
             return default(T);
 
@@ -157,7 +157,13 @@ public class Entity : InternalObject {
     private static extern ulong i_Duplicate(ulong handle);
 
     [MethodImpl(MethodImplOptions.InternalCall)]
-    private static extern ulong WComponent(ulong handle, int type, int action);
+    private static extern ulong i_RemoveComponent(ulong handle, int type);
+
+    [MethodImpl(MethodImplOptions.InternalCall)]
+    private static extern ulong i_GetComponent(ulong handle, int type);
+
+    [MethodImpl(MethodImplOptions.InternalCall)]
+    private static extern ulong i_AddComponent(ulong handle, int type);
 
     [MethodImpl(MethodImplOptions.InternalCall)]
     private static extern EntityScript i_GetScript(ulong handle, string type);

@@ -37,10 +37,16 @@ AudioLayer::AudioLayer() {
 
 	//set base listener values
 	SetListenerPos(Vec3(0, 0, 0));
-	SetListenerOrientation(Vec3(0, 0, 1), Vec3(0, 1, 0));
+	SetListenerOrientation(Vec3::forward, Vec3::up);
 	SetListenerVolume(1.f);
 
 	Logger::Log(LogType::LOG_TYPE_INFO) << "Audio initialized\n";
+
+	// Debug output capabilities
+	ALCint monoSources = 0, stereoSources = 0;
+	alcGetIntegerv(_openal_device, ALC_MONO_SOURCES, 1, &monoSources);
+	alcGetIntegerv(_openal_device, ALC_STEREO_SOURCES, 1, &stereoSources);
+	Logger::Log(LogType::LOG_TYPE_DEBUG) << "Audio: mono sources: " << monoSources << ", stereo sources: " << stereoSources << "\n";
 }
 
 void AudioLayer::OnAttach() {

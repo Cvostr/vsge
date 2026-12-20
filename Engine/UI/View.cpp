@@ -32,15 +32,16 @@ void View::AddChild(View* view) {
 	view->SetParent(this);
 	_children.push_back(view);
 }
-void View::RemoveChild(View* view) {
-	if (IsChildExist(view))
-		return;
 
-	view->SetParent(nullptr);
-
-	std::remove(_children.begin(), _children.end(), view);
-	_children.pop_back();
+void View::RemoveChild(View* view) 
+{
+	auto it = std::remove(_children.begin(), _children.end(), view);
+	if (it != _children.end()) {
+		view->SetParent(nullptr);
+		_children.pop_back();
+	}
 }
+
 std::vector<View*>& View::GetChildren() {
 	return _children;
 }
