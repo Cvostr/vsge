@@ -125,29 +125,44 @@ void* MonoScriptInstance::GetValueOfField(const std::string& field) {
 }
 
 void MonoScriptInstance::CallOnStart() {
+    if (_mono_class_instance == nullptr)
+        return;
+        
     MonoMethod* method = GetMethod("OnStart()");
     if (method)
         CallMethod(method, nullptr);
 }
 
 void MonoScriptInstance::CallOnDestroy() {
+    if (_mono_class_instance == nullptr)
+        return;
+
     MonoMethod* method = GetMethod("OnDestroy()");
     if (method)
         CallMethod(method, nullptr);
 }
 
 void MonoScriptInstance::CallOnUpdate() {
+    if (_mono_class_instance == nullptr)
+        return;
+
     if (_update_method)
         CallMethod(_update_method, nullptr);
 }
 
 void MonoScriptInstance::CallOnActivate() {
+    if (_mono_class_instance == nullptr)
+        return;
+
     MonoMethod* method = GetMethod("OnActivate()");
     if (method)
         CallMethod(method, nullptr);
 }
 
 void MonoScriptInstance::CallOnDeactivate() {
+    if (_mono_class_instance == nullptr)
+        return;
+
     MonoMethod* method = GetMethod("OnDeactivate()");
     if (method)
         CallMethod(method, nullptr);
