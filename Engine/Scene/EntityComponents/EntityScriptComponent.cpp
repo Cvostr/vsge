@@ -57,9 +57,11 @@ MonoScriptField* EntityScriptComponent::GetFieldByNameType(const std::string& fi
 
 void EntityScriptComponent::Init() 
 {
+	EntityScriptComponent* _this = this;
 	_script_instance->CreateClassByName(_class_name);
 	_script_instance->CallDefaultConstructor();
 	_script_instance->SetValuePtrToField("entity_ptr", &_entity);
+	_script_instance->SetValuePtrToField("script_ptr", &_this);
 
 	for (auto& field : _fields) {
 		if (field.GetDesc()->GetValueType() != VALUE_TYPE_STRING)

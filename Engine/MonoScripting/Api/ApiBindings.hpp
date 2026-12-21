@@ -13,6 +13,7 @@ namespace VSGE {
 	void BindCursorApi();
 	void BindDisplayApi();
 	void BindEntityComponentsApi();
+	void BindEntityScriptsApi();
 	void BindUi();
 	void BindFonts();
 	void BindUiRenderList();

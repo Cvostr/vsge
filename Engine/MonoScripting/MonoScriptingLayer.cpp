@@ -135,6 +135,7 @@ bool MonoScriptingLayer::CreateRootDomain() {
     BindDisplayApi();
     BindTimeApi();
     BindEntityComponentsApi();
+    BindEntityScriptsApi();
 
     BindUiRenderList();
     BindUi();

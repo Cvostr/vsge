@@ -160,6 +160,7 @@ set(SRC_FILES
 				MonoScripting/Api/ApiCursor.cpp
 				MonoScripting/Api/ApiDisplay.cpp
 				MonoScripting/Api/ApiEntityComponentsApi.cpp
+				MonoScripting/Api/ApiEntityScript.cpp
 				MonoScripting/Api/EntityComponents/LightsourceComponent.cpp
 				MonoScripting/Api/EntityComponents/AudioSourceComponent.cpp
 				MonoScripting/Api/EntityComponents/AnimatorComponent.cpp
