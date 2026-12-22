@@ -28,7 +28,8 @@ public class CharacterControllerComponent : IEntityComponent {
 
     public Vec2 GetSize()
     {
-        return i_GetSize(handle);
+        i_GetSize(handle, out Vec2 size);
+        return size;
     }
 
     [MethodImpl(MethodImplOptions.InternalCall)]
@@ -41,5 +42,5 @@ public class CharacterControllerComponent : IEntityComponent {
     private static extern Vec3 i_GetCenter(ulong handle);
 
     [MethodImpl(MethodImplOptions.InternalCall)]
-    private static extern Vec2 i_GetSize(ulong handle);
+    private static extern void i_GetSize(ulong handle, out Vec2 size);
 }

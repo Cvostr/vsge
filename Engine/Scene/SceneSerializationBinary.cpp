@@ -182,6 +182,10 @@ void SceneSerializer::DeserializeEntityBinary(Entity* ent, ByteSolver& solver, G
 		if (parent_ent != nullptr)
 			parent_ent->AddChild(ent, false);
 	}
+
+	// Calculate local and global transform matrices after setting parent Entity
+	// Overwise, they would be zero
+	ent->UpdateTransformMatrices();
 }
 
 void SceneSerializer::DeserializeEntityComponentBinary(Entity* ent, ByteSolver& solver) {
