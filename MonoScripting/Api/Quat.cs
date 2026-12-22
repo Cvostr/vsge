@@ -161,4 +161,9 @@ public struct Quat
 
         return new Quat(x, y, z, w);
     }
+
+    public override string ToString()
+    {
+        return $"({x}, {y}, {z}, {w})";
+    }
 }

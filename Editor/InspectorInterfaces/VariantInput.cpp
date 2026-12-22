@@ -37,6 +37,9 @@ bool VSGEditor::DrawVariantInput(const std::string& label, Variant& value)
 	case VALUE_TYPE_VEC4F:
 		result = DrawVec4Control(label_s, value.GetValue<Vec4>());
 		break;
+	case VALUE_TYPE_QUAT:
+		result = DrawVec4Control(label_s, value.GetValue<Vec4>());
+		break;
 	case VALUE_TYPE_VEC4I:
 		result = InputInt4(label_s, (int*)&value.GetValue<Vec4i>());
 		break;
