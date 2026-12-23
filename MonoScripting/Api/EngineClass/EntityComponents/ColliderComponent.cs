@@ -7,27 +7,33 @@ public class ColliderComponent : IEntityComponent {
     {
     }
 
-    bool IsTrigger(){
+    public bool IsTrigger()
+    {
         return i_IsTrigger(handle);
     }
 
-    void SetTrigger(bool trigger){
+    public void SetTrigger(bool trigger)
+    {
         i_SetTrigger(handle, trigger);
     }
 
-    Vec3 GetSize(){
+    public Vec3 GetSize()
+    {
         return i_GetSize(handle);
     }
 
-    Vec3 GetCenter(){
+    public Vec3 GetCenter()
+    {
         return i_GetCenter(handle);
     }
 
-    void SetSize(Vec3 size){
+    public void SetSize(Vec3 size)
+    {
         i_SetSize(handle, size);
     }
 
-    void SetCenter(Vec3 center){
+    public void SetCenter(Vec3 center)
+    {
         i_SetCenter(handle, center);
     }
 

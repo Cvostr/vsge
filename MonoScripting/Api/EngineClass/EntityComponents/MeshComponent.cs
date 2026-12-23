@@ -11,7 +11,8 @@ public class MeshComponent : IEntityComponent {
     {
     }
 
-    void SetMesh(Resource resource){
+    public void SetMesh(Resource resource)
+    {
         i_SetMesh(handle, resource.GetHandle());
     }
 

@@ -7,27 +7,33 @@ public class RigidBodyComponent : IEntityComponent {
     {
     }
 
-    float GetMass(){
+    public float GetMass()
+    {
         return i_GetMass(handle);
     }
 
-    void SetMass(float mass){
+    public void SetMass(float mass)
+    {
         i_SetMass(handle, mass);
     }
 
-    float GetFriction(){
+    public float GetFriction()
+    {
         return i_GetFriction(handle);
     }
 
-    void SetFriction(float friction){
+    public void SetFriction(float friction)
+    {
         i_SetFriction(handle, friction);
     }
 
-    void ApplyCentralImpulse(Vec3 impulse){
+    public void ApplyCentralImpulse(Vec3 impulse)
+    {
         i_ApplyCentralImpulse(handle, impulse);
     }
 
-    void ApplyCentralForce(Vec3 force){
+    public void ApplyCentralForce(Vec3 force)
+    {
         i_ApplyCentralForce(handle, force);
     }
 

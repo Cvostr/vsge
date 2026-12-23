@@ -58,15 +58,15 @@ public class LightSourceComponent : IEntityComponent {
         i_SetSpotAngle(handle, range);
     }
 
-    Vec3 GetDirection(){
+    public Vec3 GetDirection(){
         return i_GetDirection(handle);
     }
 
-    bool IsCastShadows(){
+    public bool IsCastShadows(){
         return i_IsCastShadows(handle);
     }
 
-    void SetCastShadows(bool cast){
+    public void SetCastShadows(bool cast){
         i_SetCastShadows(handle, cast);
     }
 
