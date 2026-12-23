@@ -8,8 +8,8 @@ public enum LightType {
 	LIGHT_TYPE_SPOT
 };
 
-public class LightSourceComponent : IEntityComponent {
-
+public class LightSourceComponent : EntityComponent
+{
     public LightSourceComponent(ulong handle) : base(handle)
     {
     }

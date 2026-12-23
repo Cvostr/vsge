@@ -2,7 +2,8 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-public class TerrainComponent : IEntityComponent {
+public class TerrainComponent : EntityComponent
+{
     public TerrainComponent(ulong handle) : base(handle)
     {
     }
@@ -11,15 +12,18 @@ public class TerrainComponent : IEntityComponent {
     {
     }
 
-    uint GetWidth(){
+    public uint GetWidth()
+    {
         return i_GetWidth(handle);
     }
 
-    uint GetLength(){
+    public uint GetLength()
+    {
         return i_GetLength(handle);
     }
 
-    float GetMaxTerrainHeight(){
+    public float GetMaxTerrainHeight()
+    {
         return i_GetMaxTerrainHeight(handle);
     }
 

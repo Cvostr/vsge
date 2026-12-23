@@ -2,7 +2,8 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-public class RigidBodyComponent : IEntityComponent {
+public class RigidBodyComponent : EntityComponent
+{
     public RigidBodyComponent(ulong handle) : base(handle)
     {
     }

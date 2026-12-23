@@ -2,7 +2,8 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-public class AudioSourceComponent : IEntityComponent {
+public class AudioSourceComponent : EntityComponent
+{
     public AudioSourceComponent(ulong handle) : base(handle)
     {
     }

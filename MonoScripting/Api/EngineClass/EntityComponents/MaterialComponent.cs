@@ -2,8 +2,8 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-public class MaterialComponent : IEntityComponent {
-
+public class MaterialComponent : EntityComponent
+{
     public MaterialComponent() : base(0)
     {
     }

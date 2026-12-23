@@ -2,25 +2,25 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-public class IEntityComponent : InternalObject {
+public class EntityComponent : InternalObject {
 
-    public IEntityComponent(ulong handle) : base(handle)
+    public EntityComponent(ulong handle) : base(handle)
     {
     }
 
-    public IEntityComponent()
+    public EntityComponent()
     {
     }
 
-    Entity GetEntity() {
+    public Entity GetEntity() {
         return new Entity(i_GetEntity(handle));
     }
 
-    bool IsActive() {
+    public bool IsActive() {
         return i_IsActive(handle);
     }
 
-    void SetActive(bool active) {
+    public void SetActive(bool active) {
         i_SetActive(handle, active);
     }
 

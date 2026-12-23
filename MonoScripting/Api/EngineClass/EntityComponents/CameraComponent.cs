@@ -2,7 +2,8 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-public class CameraComponent : IEntityComponent {
+public class CameraComponent : EntityComponent
+{
     public CameraComponent(ulong handle) : base(handle)
     {
     }

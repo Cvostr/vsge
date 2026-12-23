@@ -2,7 +2,7 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-public class EnvironmentProbeComponent : IEntityComponent
+public class EnvironmentProbeComponent : EntityComponent
 {
 
     public EnvironmentProbeComponent() : base(0)

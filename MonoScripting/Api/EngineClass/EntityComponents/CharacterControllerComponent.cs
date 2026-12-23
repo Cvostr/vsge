@@ -2,7 +2,8 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-public class CharacterControllerComponent : IEntityComponent {
+public class CharacterControllerComponent : EntityComponent
+{
     public CharacterControllerComponent(ulong handle) : base(handle)
     {
     }

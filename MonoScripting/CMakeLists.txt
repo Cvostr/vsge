@@ -28,7 +28,7 @@ set(API_SRC_FILES
     Api/EngineClass/Resource.cs
     Api/EngineClass/Material.cs
     Api/EngineClass/Font.cs
-    Api/EngineClass/IEntityComponent.cs
+    Api/EngineClass/EntityComponent.cs
     Api/EngineClass/EntityComponents/MaterialComponent.cs
     Api/EngineClass/EntityComponents/MeshComponent.cs
     Api/EngineClass/EntityComponents/LightComponent.cs

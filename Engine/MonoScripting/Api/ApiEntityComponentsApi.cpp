@@ -22,10 +22,10 @@ static EntityComponentType GetType(void* ptr) {
 
 
 void VSGE::BindEntityComponentsApi() {
-	MonoScriptingLayer::AddInternalCall("IEntityComponent::i_SetActive(ulong,bool)", SetActive);
-	MonoScriptingLayer::AddInternalCall("IEntityComponent::i_IsActive(ulong)", IsActive);
-	MonoScriptingLayer::AddInternalCall("IEntityComponent::i_GetEntity(ulong)", GetEntity);
-	MonoScriptingLayer::AddInternalCall("IEntityComponent::i_GetType(ulong)", GetType);
+	MonoScriptingLayer::AddInternalCall("EntityComponent::i_SetActive(ulong,bool)", SetActive);
+	MonoScriptingLayer::AddInternalCall("EntityComponent::i_IsActive(ulong)", IsActive);
+	MonoScriptingLayer::AddInternalCall("EntityComponent::i_GetEntity(ulong)", GetEntity);
+	MonoScriptingLayer::AddInternalCall("EntityComponent::i_GetType(ulong)", GetType);
 
 	BindLightsource();
 	BindAudiosource();

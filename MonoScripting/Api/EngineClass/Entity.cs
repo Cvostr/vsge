@@ -75,18 +75,18 @@ public class Entity : InternalObject {
     }
 
     public void AddComponent<T>() {
-        int componentType = IEntityComponent.GetComponentID<T>();
+        int componentType = EntityComponent.GetComponentID<T>();
         i_AddComponent(handle, componentType);
     }
 
     public void RemoveComponent<T>() {
-        int componentType = IEntityComponent.GetComponentID<T>();
+        int componentType = EntityComponent.GetComponentID<T>();
         i_RemoveComponent(handle, componentType);
     }
 
     public T GetComponent<T>() where T : new() 
     {
-        int componentType = IEntityComponent.GetComponentID<T>();
+        int componentType = EntityComponent.GetComponentID<T>();
         ulong ptr = i_GetComponent(handle, componentType);
         if (ptr == 0)
             return default(T);

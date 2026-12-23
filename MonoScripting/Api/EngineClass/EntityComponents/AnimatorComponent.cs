@@ -2,7 +2,8 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-public class AnimatorComponent : IEntityComponent {
+public class AnimatorComponent : EntityComponent
+{
     public AnimatorComponent(ulong handle) : base(handle)
     {
     }
