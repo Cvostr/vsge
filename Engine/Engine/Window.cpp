@@ -190,6 +190,44 @@ KeyCode GetKeyCode(int sdl_code) {
     return (KeyCode)sdl_code;
 }
 
+void VSGE::Window::ProcessWindowEvent(const SDL_WindowEvent& event) 
+{
+    Application* app = Application::Get();
+
+    switch (event.event)
+    {
+        case SDL_WINDOWEVENT_RESIZED: {
+            EventWindowResized event_win_resized(
+                event.data1,
+                event.data2,
+                mWindowWidth,
+                mWindowHeight
+            );
+
+            mWindowWidth = event.data1;
+            mWindowHeight = event.data2;
+
+            app->OnEvent(event_win_resized);
+            break;
+        }
+        case SDL_WINDOWEVENT_MINIMIZED: {
+            EventWindowMinimized event_win_minimized;
+            app->OnEvent(event_win_minimized);
+            break;
+        }
+        case SDL_WINDOWEVENT_MAXIMIZED: {
+            EventWindowMaximized event_win_maximized;
+            app->OnEvent(event_win_maximized);
+            break;
+        }
+        case SDL_WINDOWEVENT_RESTORED: {
+            EventWindowRestored event_win_restored;
+            app->OnEvent(event_win_restored);
+            break;
+        }
+    }
+}
+
 void VSGE::Window::PollEvents() {
     if (!mWindow)
         return;
@@ -205,66 +243,52 @@ void VSGE::Window::PollEvents() {
             app->OnEvent(libevent);
         }
 
-        if (event.type == SDL_MOUSEMOTION) {
-            EventMouseMotion mouse_motion_event(event.motion.x,
-                event.motion.y,
-                event.motion.xrel,
-                event.motion.yrel);
-            app->OnEvent(mouse_motion_event);
-        }
-        if (event.type == SDL_MOUSEBUTTONDOWN) {
-            EventMouseButtonDown mouse_btndown_event(event.button.button);
-            app->OnEvent(mouse_btndown_event);
-        }
-        if (event.type == SDL_MOUSEBUTTONUP) {
-            EventMouseButtonUp mouse_btnup_event(event.button.button);
-            app->OnEvent(mouse_btnup_event);
-        }
-        if (event.type == SDL_MOUSEWHEEL) {
-            EventMouseScrolled mouse_scrolled_event(event.wheel.x, event.wheel.y);
-            app->OnEvent(mouse_scrolled_event);
-        }
-        if (event.type == SDL_KEYDOWN) {
-            EventKeyButtonDown keyboard_btndown_event(GetKeyCode(event.key.keysym.sym));
-            app->OnEvent(keyboard_btndown_event);
-        }
-        if (event.type == SDL_KEYUP) { //if user pressed a key on keyboard
-            EventKeyButtonUp keyboard_btnup_event(GetKeyCode(event.key.keysym.sym));
-            app->OnEvent(keyboard_btnup_event);
-        }
-        if (event.type == SDL_WINDOWEVENT) {
-            if (event.window.event == SDL_WINDOWEVENT_RESIZED) {
-                EventWindowResized event_win_resized(
-                    event.window.data1,
-                    event.window.data2,
-                    mWindowWidth,
-                    mWindowHeight
-                );
-
-                mWindowWidth = event.window.data1;
-                mWindowHeight = event.window.data2;
-
-                app->OnEvent(event_win_resized);
+        switch (event.type)
+        {
+            case SDL_MOUSEMOTION: {
+                EventMouseMotion mouseMotionEvent(event.motion.x,
+                    event.motion.y,
+                    event.motion.xrel,
+                    event.motion.yrel);
+                app->OnEvent(mouseMotionEvent);
+                break;
             }
-            if (event.window.event == SDL_WINDOWEVENT_MINIMIZED) {
-                EventWindowMinimized event_win_minimized;
-                app->OnEvent(event_win_minimized);
+            case SDL_MOUSEBUTTONDOWN: {
+                EventMouseButtonDown mouseBtnDownEvent(event.button.button);
+                app->OnEvent(mouseBtnDownEvent);
+                break;
             }
-            if (event.window.event == SDL_WINDOWEVENT_MAXIMIZED) {
-                EventWindowMaximized event_win_maximized;
-                app->OnEvent(event_win_maximized);
+            case SDL_MOUSEBUTTONUP: {
+                EventMouseButtonUp mouseBtnUpEvent(event.button.button);
+                app->OnEvent(mouseBtnUpEvent);
+                break;
             }
-            if (event.window.event == SDL_WINDOWEVENT_RESTORED) {
-                EventWindowRestored event_win_restored;
-                app->OnEvent(event_win_restored);
+            case SDL_MOUSEWHEEL: {
+                EventMouseScrolled mouseScrolledEvent(event.wheel.x, event.wheel.y);
+                app->OnEvent(mouseScrolledEvent);
+                break;
             }
-        }
-        if (event.type == SDL_QUIT) {
-            EventWindowClose event_win_close;
-            app->OnEvent(event_win_close);
+            case SDL_KEYDOWN: {
+                EventKeyButtonDown keyboardBtnDownEvent(GetKeyCode(event.key.keysym.sym));
+                app->OnEvent(keyboardBtnDownEvent);
+                break;
+            }
+            case SDL_KEYUP: {
+                EventKeyButtonUp keyboardBtnUpEvent(GetKeyCode(event.key.keysym.sym));
+                app->OnEvent(keyboardBtnUpEvent);
+                break;
+            }
+            case SDL_WINDOWEVENT: {
+                ProcessWindowEvent(event.window);
+                break;
+            }
+            case SDL_QUIT: {
+                EventWindowClose eventWinClose;
+                app->OnEvent(eventWinClose);
+                break;
+            }
         }
     }
-
 }
 
 void VSGE::Window::DestroyWindow() {
