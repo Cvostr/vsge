@@ -29,6 +29,8 @@ namespace VSGE {
 
 		bool mGenerateLibEvent;
 		SDL_Window* mWindow;
+
+		void ProcessWindowEvent(const SDL_WindowEvent& event);
 	public:
 		Window() : mWindow(nullptr),
 					mWindowPosX(SDL_WINDOWPOS_CENTERED),
