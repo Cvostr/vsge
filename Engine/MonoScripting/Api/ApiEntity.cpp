@@ -13,6 +13,8 @@
 #include <Scene/EntityComponents/TerrainComponent.hpp>
 #include <Scene/EntityComponents/LightProbeComponent.hpp>
 
+#include <Core/Logger.hpp>
+
 using namespace VSGE;
 
 MonoObject* VSGE::MakeEntity(MonoClass* entityClass, Entity* entity)
@@ -122,6 +124,11 @@ static IEntityComponent* GetComponent(Entity* ent, EntityComponentType type)
 static IEntityComponent* AddComponent(Entity* ent, EntityComponentType type)
 {
 	IEntityComponent* component = CreateEntityComponent(type);
+	if (component == nullptr) {
+		Logger::Log(LogType::LOG_TYPE_ERROR) << "Error creating EntityComponent with typeID " << type << "\n";
+		return nullptr;
+	}
+
 	ent->AddComponent(component);
 	return component;
 }

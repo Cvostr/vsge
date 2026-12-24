@@ -74,17 +74,19 @@ public class Entity : InternalObject {
         return new Entity(i_Duplicate(handle));
     }
 
-    public void AddComponent<T>() {
+    public void AddComponent<T>() where T : EntityComponent
+    {
         int componentType = EntityComponent.GetComponentID<T>();
         i_AddComponent(handle, componentType);
     }
 
-    public void RemoveComponent<T>() {
+    public void RemoveComponent<T>() where T : EntityComponent
+    {
         int componentType = EntityComponent.GetComponentID<T>();
         i_RemoveComponent(handle, componentType);
     }
 
-    public T GetComponent<T>() where T : new() 
+    public T GetComponent<T>() where T : EntityComponent, new() 
     {
         int componentType = EntityComponent.GetComponentID<T>();
         ulong ptr = i_GetComponent(handle, componentType);
@@ -92,16 +94,16 @@ public class Entity : InternalObject {
             return default(T);
 
         T result = new T();
-        ((InternalObject)(object)result).SetHandle(ptr);
+        result.SetHandle(ptr);
         return result;
     }
 
-    public T GetScript<T>() 
+    public T GetScript<T>() where T : EntityScript
     {
         return (T)((object)i_GetScript(handle, typeof(T).Name));
     }
 
-    public T AddScript<T>()
+    public T AddScript<T>() where T : EntityScript
     {
         return (T)((object)i_AddScript(handle, typeof(T).Name));
     }
