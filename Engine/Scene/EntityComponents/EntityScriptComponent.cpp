@@ -1,5 +1,6 @@
 #include "EntityScriptComponent.hpp"
 #include <MonoScripting/MonoScriptingLayer.hpp>
+#include <MonoScripting/Api/ApiConstructors.hpp>
 
 using namespace VSGE;
 
@@ -93,19 +94,25 @@ void EntityScriptComponent::OnDeactivate() {
 	_script_instance->CallOnDeactivate();
 }
 
-void EntityScriptComponent::OnTriggerStay(Entity* entity) {
-	if (IsActive())
-		_script_instance->CallOnTriggerStay(entity);
+void EntityScriptComponent::OnTriggerStay(IEntityComponent* component) {
+	if (IsActive()) {
+		MonoObject* comp = MakeEntityComponent(component);
+		_script_instance->CallOnTriggerStay(comp);
+	}
 }
 
-void EntityScriptComponent::OnTriggerEnter(Entity* entity) {
-	if (IsActive())
-		_script_instance->CallOnTriggerEnter(entity);
+void EntityScriptComponent::OnTriggerEnter(IEntityComponent* component) {
+	if (IsActive()) {
+		MonoObject* comp = MakeEntityComponent(component);
+		_script_instance->CallOnTriggerEnter(comp);
+	}
 }
 
-void EntityScriptComponent::OnTriggerExit(Entity* entity) {
-	if (IsActive())
-		_script_instance->CallOnTriggerExit(entity);
+void EntityScriptComponent::OnTriggerExit(IEntityComponent* component) {
+	if (IsActive()) {
+		MonoObject* comp = MakeEntityComponent(component);
+		_script_instance->CallOnTriggerExit(comp);
+	}
 }
 
 void EntityScriptComponent::OnScriptChanged(int step) {

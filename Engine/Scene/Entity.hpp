@@ -367,9 +367,9 @@ namespace VSGE {
 		void CallOnUpdate();
 		void CallOnStop();
 		void CallOnPreRender();
-		void CallOnTriggerStay(Entity* entity);
-		void CallOnTriggerEnter(Entity* entity);
-		void CallOnTriggerExit(Entity* entity);
+		void CallOnTriggerStay(IEntityComponent* component);
+		void CallOnTriggerEnter(IEntityComponent* component);
+		void CallOnTriggerExit(IEntityComponent* component);
 		void CallOnScriptChanged(int step);
 
 		//-----SKINNING----

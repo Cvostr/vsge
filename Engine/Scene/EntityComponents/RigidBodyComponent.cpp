@@ -198,7 +198,7 @@ void RigidBodyComponent::AddToWorld()
 	constructionInfo.m_restitution = _restitution;
 
 	_rigidBody = new btRigidBody(constructionInfo);
-	_rigidBody->setUserPointer(_entity);
+	_rigidBody->setUserPointer(this);
 	_rigidBody->setGravity(btVector3(_gravity.x, _gravity.y, _gravity.z));
 
 	_entity->GetScene()->GetPhysicalWorld()->AddRigidbody(_rigidBody);

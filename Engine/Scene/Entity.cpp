@@ -411,19 +411,19 @@ void Entity::CallOnPreRender() {
 			script->OnPreRender();
 	}
 }
-void Entity::CallOnTriggerStay(Entity* entity) {
+void Entity::CallOnTriggerStay(IEntityComponent* component) {
 	for (auto script : _scripts) {
-		script->OnTriggerStay(entity);
+		script->OnTriggerStay(component);
 	}
 }
-void Entity::CallOnTriggerEnter(Entity* entity) {
+void Entity::CallOnTriggerEnter(IEntityComponent* component) {
 	for (auto script : _scripts) {
-		script->OnTriggerEnter(entity);
+		script->OnTriggerEnter(component);
 	}
 }
-void Entity::CallOnTriggerExit(Entity* entity) {
+void Entity::CallOnTriggerExit(IEntityComponent* component) {
 	for (auto script : _scripts) {
-		script->OnTriggerExit(entity);
+		script->OnTriggerExit(component);
 	}
 }
 void Entity::CallOnScriptChanged(int step) {

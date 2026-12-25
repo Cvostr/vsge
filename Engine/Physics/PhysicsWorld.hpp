@@ -75,7 +75,7 @@ namespace VSGE {
 		/// <param name="object">- created object</param>
 		void RemoveCollisionObject(btCollisionObject* object);
 
-		Entity* RayTestFirstEntity(const Vec3& position, const Vec3& direction, float far);
+		IEntityComponent* RayTestFirstCollider(const Vec3& position, const Vec3& direction, float far);
 
 		void RayTest(const Vec3& position, const Vec3& direction, btCollisionWorld::RayResultCallback& callback);
 

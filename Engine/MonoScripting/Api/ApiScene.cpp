@@ -95,7 +95,7 @@ static MonoArray* GetAllEntitiesByName(Scene* scene, MonoString* name)
 
 static Entity* i_RayTestFirstEntity(Scene* scene, Vec3 pos, Vec3 dir, float far) 
 {
-	return scene->GetPhysicalWorld()->RayTestFirstEntity(pos, dir, far);
+	return scene->GetPhysicalWorld()->RayTestFirstCollider(pos, dir, far)->GetEntity();
 }
 
 void VSGE::BindSceneApi() {

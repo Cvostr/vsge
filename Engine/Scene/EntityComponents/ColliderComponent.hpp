@@ -25,7 +25,7 @@ namespace VSGE {
 		btCollisionShape* _collision_shape;
 		btDefaultMotionState* _motionState;
 
-		std::unordered_set<Entity*> _overlapped;
+		std::unordered_set<IEntityComponent*> _overlapped;
 
 		Vec3 _center;
 		Vec3 _size;

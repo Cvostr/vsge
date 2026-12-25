@@ -112,7 +112,7 @@ void PhysicsWorld::RemoveCollisionObject(btCollisionObject* object) {
     _world->removeCollisionObject(object);
 }
 
-Entity* PhysicsWorld::RayTestFirstEntity(const Vec3& position, const Vec3& direction, float far) {
+IEntityComponent* PhysicsWorld::RayTestFirstCollider(const Vec3& position, const Vec3& direction, float far) {
     Vec3 dir = direction.GetNormalized();
     btVector3 from = btVector3(position.x, position.y, position.z);
     btVector3 to = btVector3(dir.x * far, dir.y * far, dir.z * far) + from;
@@ -121,8 +121,10 @@ Entity* PhysicsWorld::RayTestFirstEntity(const Vec3& position, const Vec3& direc
     allResults.m_flags |= btTriangleRaycastCallback::kF_FilterBackfaces;
 
     _world->rayTest(from, to, allResults);
-    if (allResults.hasHit())
-        return (Entity*)(allResults.m_collisionObject->getUserPointer());
+    if (allResults.hasHit()) {
+        IEntityComponent* component = static_cast<IEntityComponent*>(allResults.m_collisionObject->getUserPointer());
+        return component;
+    }
     else
         return nullptr;
 }

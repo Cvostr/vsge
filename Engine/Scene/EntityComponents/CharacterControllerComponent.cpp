@@ -236,7 +236,7 @@ void CharacterControllerComponent::AddToWorld()
 
 	// Create rigidbody
 	_character = new btRigidBody(constructionInfo);
-	_character->setUserPointer(_entity);
+	_character->setUserPointer(this);
 	_character->setGravity(gravity);
 	// Block rotation over X and Z
 	_character->setAngularFactor(btVector3(0, 1, 0));
