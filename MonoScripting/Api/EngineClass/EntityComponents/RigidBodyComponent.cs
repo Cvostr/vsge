@@ -8,6 +8,10 @@ public class RigidBodyComponent : EntityComponent
     {
     }
 
+    public RigidBodyComponent() : base(0)
+    {
+    }
+
     public float GetMass()
     {
         return i_GetMass(handle);

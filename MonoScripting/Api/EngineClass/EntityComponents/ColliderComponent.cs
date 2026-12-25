@@ -8,6 +8,10 @@ public class ColliderComponent : EntityComponent
     {
     }
 
+    public ColliderComponent() : base(0)
+    {
+    }
+
     public bool IsTrigger()
     {
         return i_IsTrigger(handle);
