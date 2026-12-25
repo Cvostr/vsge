@@ -12,39 +12,64 @@ public class CameraComponent : EntityComponent
     {
     }
 
-    public float GetNearPlane(){
+    public float GetNearPlane()
+    {
         return i_GetNearPlane(handle);
     }
-    public void SetNearPlane(float near){
+
+    public void SetNearPlane(float near)
+    {
         i_SetNearPlane(handle, near);
     }
 
-    public float GetFarPlane(){
+    public float GetFarPlane()
+    {
         return i_GetFarPlane(handle);
     }
-    public void SetFarPlane(float near){
+
+    public void SetFarPlane(float near)
+    {
         i_SetFarPlane(handle, near);
     }
 
-    public float GetFov(){
+    public float GetFov()
+    {
         return i_GetFov(handle);
     }
-    public void SetFov(float fov){
+
+    public void SetFov(float fov)
+    {
         i_SetFov(handle, fov);
     }
 
-    public float GetAspectRatio(){
+    public float GetAspectRatio()
+    {
         return i_GetAspectRatio(handle);
     }
-    public void SetAspectRatio(float aspect){
+
+    public void SetAspectRatio(float aspect)
+    {
         i_SetAspectRatio(handle, aspect);
     }
 
-    public ulong GetViewMask(){
+    public ulong GetViewMask()
+    {
         return i_GetViewMask(handle);
     }
-    public void SetViewMask(ulong viewmask){
+
+    public void SetViewMask(ulong viewmask)
+    {
         i_SetViewMask(handle, viewmask);
+    }
+
+    public Mat4 GetProjectionMatrix()
+    {
+        return i_GetProjectionMatrix(handle);
+    }
+
+    public Mat4 GetViewMatrix()
+    {
+        return i_GetViewMatrix(handle);
     }
 
     [MethodImpl(MethodImplOptions.InternalCall)]
@@ -71,4 +96,9 @@ public class CameraComponent : EntityComponent
     private static extern ulong i_GetViewMask(ulong handle);
     [MethodImpl(MethodImplOptions.InternalCall)]
     private static extern void i_SetViewMask(ulong handle, ulong viewmask);
+
+    [MethodImpl(MethodImplOptions.InternalCall)]
+    private static extern Mat4 i_GetProjectionMatrix(ulong handle);
+    [MethodImpl(MethodImplOptions.InternalCall)]
+    private static extern Mat4 i_GetViewMatrix(ulong handle);
 }

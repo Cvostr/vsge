@@ -39,6 +39,13 @@ static void SetViewMask(Camera* cam, ViewMask viewmask) {
 	cam->SetViewMask(viewmask);
 }
 
+static Mat4 GetProjectionMatrix(Camera* cam) {
+	return cam->GetProjectionMatrix();
+}
+static Mat4 GetViewMatrix(Camera* cam) {
+	return cam->GetViewMatrix();
+}
+
 void VSGE::BindCamera() {
 	MonoScriptingLayer::AddInternalCall("CameraComponent::i_GetNearPlane(ulong)", GetNearPlane);
 	MonoScriptingLayer::AddInternalCall("CameraComponent::i_SetNearPlane(ulong,float)", SetNearPlane);
@@ -54,4 +61,7 @@ void VSGE::BindCamera() {
 
 	MonoScriptingLayer::AddInternalCall("CameraComponent::i_GetViewMask(ulong)", GetViewMask);
 	MonoScriptingLayer::AddInternalCall("CameraComponent::i_SetViewMask(ulong,ulong)", SetViewMask);
+
+	MonoScriptingLayer::AddInternalCall("CameraComponent::i_GetProjectionMatrix(ulong)", GetProjectionMatrix);
+	MonoScriptingLayer::AddInternalCall("CameraComponent::i_GetViewMatrix(ulong)", GetViewMatrix);
 }

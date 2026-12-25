@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
 public struct Vec3 
@@ -75,5 +76,20 @@ public struct Vec3
     public override string ToString()
     {
         return $"({x}, {y}, {z})";
+    }
+
+    static readonly Vec3 _up = new Vec3(0, 1, 0);
+    static readonly Vec3 _forward = new Vec3(0, 0, 1);
+
+    public static Vec3 up
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => _up;
+    }
+
+    public static Vec3 forward
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => _forward;
     }
 }
