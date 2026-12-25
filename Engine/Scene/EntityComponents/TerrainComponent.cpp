@@ -633,7 +633,7 @@ void TerrainComponent::CreatePhysicsAndAddToWorld()
 	//rigidbody info
 	btRigidBody::btRigidBodyConstructionInfo constructionInfo(0, motionState, _physical_shape, local_intertia);
 	_rigidbody = new btRigidBody(constructionInfo);
-	_rigidbody->setUserPointer(_entity);
+	_rigidbody->setUserPointer(this);
 	//apply gravity
 	_rigidbody->setGravity(btVector3(0, 0, 0));
 	//add rigidbody to world

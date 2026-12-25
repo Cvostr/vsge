@@ -99,9 +99,9 @@ namespace VSGE {
 		/// </summary>
 		void OnDeactivate();
 
-		void OnTriggerStay(Entity* entity);
-		void OnTriggerEnter(Entity* entity);
-		void OnTriggerExit(Entity* entity);
+		void OnTriggerStay(IEntityComponent* component);
+		void OnTriggerEnter(IEntityComponent* component);
+		void OnTriggerExit(IEntityComponent* component);
 
 		void OnScriptChanged(int step);
 

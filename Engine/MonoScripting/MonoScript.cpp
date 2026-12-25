@@ -87,7 +87,7 @@ bool MonoScriptInstance::CreateClassByName(const std::string& class_name)
 
     _update_method = GetMethod("OnUpdate()");
     // this method can be called frequently
-    _trigger_stay_method = GetMethod("OnTriggerStay(ulong)");
+    _trigger_stay_method = GetMethod("OnTriggerStay(EntityComponent)");
 
     // Pin this object to forbid GC
     // Overwise, after GC, _mono_class_instance will point to invalid memory
@@ -170,23 +170,23 @@ void MonoScriptInstance::CallOnDeactivate() {
 
 void MonoScriptInstance::CallOnTriggerStay(void* entity) {
     void* args[1];
-    args[0] = &entity;
+    args[0] = entity;
     if (_trigger_stay_method)
         CallMethod(_trigger_stay_method, args);
 }
 
 void MonoScriptInstance::CallOnTriggerEnter(void* entity) {
     void* args[1];
-    args[0] = &entity;
-    MonoMethod* method = GetMethod("OnTriggerEnter(ulong)");
+    args[0] = entity;
+    MonoMethod* method = GetMethod("OnTriggerEnter(EntityComponent)");
     if (method)
         CallMethod(method, args);
 }
 
 void MonoScriptInstance::CallOnTriggerExit(void* entity) {
     void* args[1];
-    args[0] = &entity;
-    MonoMethod* method = GetMethod("OnTriggerLeave(ulong)");
+    args[0] = entity;
+    MonoMethod* method = GetMethod("OnTriggerLeave(EntityComponent)");
     if (method)
         CallMethod(method, args);
 }

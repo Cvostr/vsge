@@ -86,7 +86,7 @@ void ColliderComponent::AddToWorld() {
 		// rigidbody info
 		btRigidBody::btRigidBodyConstructionInfo constructionInfo(0, _motionState, _collision_shape, local_intertia);
 		_rigidbody = new btRigidBody(constructionInfo);
-		_rigidbody->setUserPointer(_entity);
+		_rigidbody->setUserPointer(this);
 		//apply gravity
 		_rigidbody->setGravity(btVector3(0, 0, 0));
 		//add rigidbody to world
@@ -98,7 +98,7 @@ void ColliderComponent::AddToWorld() {
 		_trigger = new btGhostObject();
 		_trigger->setCollisionFlags(_trigger->getCollisionFlags() | btCollisionObject::CF_NO_CONTACT_RESPONSE);
 		_trigger->setCollisionShape(_collision_shape);
-		_trigger->setUserPointer(_entity);
+		_trigger->setUserPointer(this);
 		_trigger->setWorldTransform(startTransform);
 		_entity->GetScene()->GetPhysicalWorld()->AddCollisionObject(_trigger);
 	}
@@ -181,35 +181,35 @@ void ColliderComponent::OnUpdate()
 		btTransform transform = GetEntityTransform();
 		_trigger->setWorldTransform(transform);
 
-		std::unordered_set<Entity*> currentOverlappers;
+		std::unordered_set<IEntityComponent*> currentOverlappers;
 
 		uint32 overlaping = _trigger->getNumOverlappingObjects();
 		for (uint32 i = 0; i < overlaping; i++) 
 		{
 			btCollisionObject* coll_obj = _trigger->getOverlappingObject(i);
-			Entity* entity = (Entity*) coll_obj->getUserPointer();
+			IEntityComponent* overlappedComponent = (IEntityComponent*) coll_obj->getUserPointer();
 
-			currentOverlappers.insert(entity);
+			currentOverlappers.insert(overlappedComponent);
 
-			if (_overlapped.find(entity) == _overlapped.end())
+			if (_overlapped.find(overlappedComponent) == _overlapped.end())
 			{
 				// Object was not in trigger before
-				_entity->CallOnTriggerEnter(entity);
+				_entity->CallOnTriggerEnter(overlappedComponent);
 			}
 			else
 			{
 				// Object was in trigger before
-				_entity->CallOnTriggerStay(entity);
+				_entity->CallOnTriggerStay(overlappedComponent);
 			}
 		}
 
 		// Handle trigger exits
 		// TODO: handle object deletion correctly
-		for (Entity* ov : _overlapped)
+		for (IEntityComponent* overlappedComponent : _overlapped)
 		{
-			if (currentOverlappers.find(ov) == currentOverlappers.end())
+			if (currentOverlappers.find(overlappedComponent) == currentOverlappers.end())
 			{
-				_entity->CallOnTriggerExit(ov);
+				_entity->CallOnTriggerExit(overlappedComponent);
 			}
 		}
 
