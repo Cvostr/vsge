@@ -2,10 +2,11 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-public class UiRenderList{
-
-    public static void DrawSprite(Rect bounds, float rotation, Resource sprite, Vec2 uv_min, Vec2 uv_max){
-        i_DrawSprite(bounds, rotation, sprite.GetHandle(), uv_min, uv_max);
+public class UiRenderList
+{
+    public static void DrawSprite(Rect bounds, float rotation, Resource sprite, Vec2 uvMin, Vec2 uvMax)
+    {
+        i_DrawSprite(bounds, rotation, sprite.GetHandle(), uvMin, uvMax);
     }
 
     [MethodImpl(MethodImplOptions.InternalCall)]

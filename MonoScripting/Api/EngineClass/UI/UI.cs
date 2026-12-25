@@ -5,20 +5,13 @@ using System.Runtime.InteropServices;
 
 public class UI
 {
-    private static Canvas _root = new Canvas();
-
-    public static Canvas GetRootCanvas()
-    {
-        return _root;
-    }
-
-    public static void Render()
+    public static void Render(View view)
     {
         Vec2i res = UI.GetReferenceResolution();
         Rect screen = new Rect(0, 0, res.x, res.y);
 
-        _root.UpdateGlobalRect(screen);
-        _root.Process();
+        view.UpdateGlobalRect(screen);
+        view.Process();
     }
 
     public static void SetReferenceResolution(int width, int height) 

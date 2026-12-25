@@ -315,9 +315,7 @@ namespace VSGE {
 		template<typename T>
 		T* AddComponent() {
 			IEntityComponent* component = new T;
-			component->SetEntity(this);
-			
-			_components.push_back(component);
+			AddComponent(component);
 			return static_cast<T*>(component);
 		}
 
