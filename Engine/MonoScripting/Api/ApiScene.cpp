@@ -1,4 +1,5 @@
 #include "ApiBindings.hpp"
+#include "ApiConstructors.hpp"
 #include <Scene/Scene.hpp>
 #include <MonoScripting/MonoScriptingLayer.hpp>
 #include <Core/Logger.hpp>
@@ -93,9 +94,13 @@ static MonoArray* GetAllEntitiesByName(Scene* scene, MonoString* name)
 	return result;
 }
 
-static Entity* i_RayTestFirstEntity(Scene* scene, Vec3 pos, Vec3 dir, float far) 
+static MonoObject* i_RayTestFirstCollider(Scene* scene, Vec3 pos, Vec3 dir, float far)
 {
-	return scene->GetPhysicalWorld()->RayTestFirstCollider(pos, dir, far)->GetEntity();
+	IEntityComponent* comp = scene->GetPhysicalWorld()->RayTestFirstCollider(pos, dir, far);
+	if (comp == nullptr)
+		return nullptr;
+
+	return MakeEntityComponent(comp);
 }
 
 void VSGE::BindSceneApi() {
@@ -112,5 +117,5 @@ void VSGE::BindSceneApi() {
 	MonoScriptingLayer::AddInternalCall("Scene::i_IsRunning(ulong)", IsRunning);
 	MonoScriptingLayer::AddInternalCall("Scene::i_IsPaused(ulong)", IsPaused);
 	// Physics
-	MonoScriptingLayer::AddInternalCall("Scene::i_RayTestFirstEntity(ulong,Vec3,Vec3,single)", i_RayTestFirstEntity);
+	MonoScriptingLayer::AddInternalCall("Scene::i_RayTestFirstCollider(ulong,Vec3,Vec3,single)", i_RayTestFirstCollider);
 }
