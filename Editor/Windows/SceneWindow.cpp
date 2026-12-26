@@ -163,7 +163,7 @@ void SceneWindow::DrawEntityTreeHierarchy(Entity* entity) {
     }
 
     // Draw Tree Node
-    bool tree_open = ImGui::TreeNodeEx(entity, flags, entity->GetName().c_str());
+    bool tree_open = ImGui::TreeNodeEx(entity, flags, "%s", entity->GetName().c_str());
 
     // Return back to white color
     if (!entity->IsActive()) {

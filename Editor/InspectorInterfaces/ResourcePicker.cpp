@@ -18,7 +18,7 @@ bool VSGEditor::DrawResourcePicker(const std::string& label, ResourceReference& 
 	if (resourceType == RESOURCE_TYPE_TEXTURE || resourceType == RESOURCE_TYPE_MATERIAL)
 		ImGui::SetCursorPos(cursor + ImVec2(0, 32));
 
-	ImGui::Text(label.c_str());
+	ImGui::Text("%s", label.c_str());
 
 	ImGui::SameLine();
 
@@ -55,7 +55,7 @@ bool VSGEditor::DrawResourcePicker(const std::string& label, ResourceReference& 
 	}
 	else {
 		std::string resourceName = reference.GetResourceName();
-		ImGui::Text(resourceName.c_str());
+		ImGui::Text("%s", resourceName.c_str());
 		text_size.x += ImGui::CalcTextSize(resourceName.c_str()).x;
 		
 	}
