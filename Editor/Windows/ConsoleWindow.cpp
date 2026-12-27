@@ -58,6 +58,7 @@ void ConsoleWindow::OnDrawWindow() {
 					ImGui::EndPopup();
 				}
 
+				ImGui::PopID();
 			}
 
 			// Auto scroll to down
