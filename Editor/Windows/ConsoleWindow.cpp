@@ -40,11 +40,24 @@ void ConsoleWindow::OnDrawWindow() {
 			// Draw Logs
 			ImGui::BeginChild("LogRegion", ImVec2(0, 0), false, ImGuiWindowFlags_HorizontalScrollbar);
 
-			for (auto& msg : *msg_array) {
+			for (auto& msg : *msg_array) 
+			{
+				ImGui::PushID(&msg);
+
 				ImGui::Separator();
 				time_t time = msg.GetTime();
 				char* tm = std::ctime(&time);
 				ImGui::Text("%s %s", tm, msg.GetContent().c_str());
+
+				if (ImGui::BeginPopupContextItem("msg_ctx"))
+				{
+					if (ImGui::MenuItem("Copy"))
+					{
+						ImGui::SetClipboardText(msg.GetContent().c_str());
+					}
+					ImGui::EndPopup();
+				}
+
 			}
 
 			// Auto scroll to down
