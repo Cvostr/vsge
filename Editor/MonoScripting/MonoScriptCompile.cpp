@@ -44,8 +44,11 @@ std::string MonoScriptCompiler::ExecuteCompilation()
     compileProcCreateInfo.args.push_back("/C " + monoPath + "\\bin\\csc.bat -target:library -nologo -reference:" + _api_dll_path + " -out:" + _dll_output_path + " " + input);
 #endif
 #ifdef __linux__
+    std::string compiler = monoPath + "/bin/csc.sh";
+    //std::string compiler = "/usr/bin/mono-csc";
     compileProcCreateInfo.executable = "sh";
-    compileProcCreateInfo.args.push_back("../MonoScripting/MonoBinaries/bin/csc.sh -target:library -nologo -reference:" + _api_dll_path + " -out:" + _dll_output_path + " " + input);
+    compileProcCreateInfo.args.push_back("-c");
+    compileProcCreateInfo.args.push_back(compiler + " -target:library -nologo -reference:" + _api_dll_path + " -out:" + _dll_output_path + " " + input);
 #endif
 
     std::string result;
@@ -77,7 +80,7 @@ void MonoScriptCompiler::THRFunc() {
 
         if (_state == COMPILATION_STATE_QUEUED) {
             _state = COMPILATION_STATE_ON_PROCESS;
-            //Выполнить компиляцию
+            //пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
             _output = ExecuteCompilation();
             //disable logger output to stdout
             //Logger::GetOpLogger().SetPrintToStdout(false);

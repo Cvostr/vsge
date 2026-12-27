@@ -2,6 +2,8 @@
 #include <MonoScripting/MonoScriptingLayer.hpp>
 #include <MonoScripting/Api/ApiConstructors.hpp>
 
+#include "string.h"
+
 using namespace VSGE;
 
 EntityScriptComponent::EntityScriptComponent() {
@@ -65,11 +67,13 @@ void EntityScriptComponent::Init()
 	_script_instance->SetValuePtrToField("script_ptr", &_this);
 
 	for (auto& field : _fields) {
-		if (field.GetDesc()->GetValueType() != VALUE_TYPE_STRING)
-			_script_instance->SetValuePtrToField(field.GetDesc()->GetName(), field.GetValue().GetValuePtr());
-		else {
+		MonoClassFieldDesc* desc = field.GetDesc();
+		if (desc->GetValueType() != VALUE_TYPE_STRING) {
+			Variant& val = field.GetValue();
+			_script_instance->SetValuePtrToField(desc->GetName(), val.GetValuePtr());
+		} else {
 			MonoString* mono_string = MonoScriptingLayer::Get()->CreateMonoString(field.GetStringValue());
-			_script_instance->SetValuePtrToField(field.GetDesc()->GetName(), mono_string);
+			_script_instance->SetValuePtrToField(desc->GetName(), mono_string);
 		}
 	}
 }
