@@ -153,6 +153,7 @@ set(STATIC_LIBS_DIR  ${CMAKE_SOURCE_DIR}/vendor/static-x64/win)
 #copy assimp shared lib
 file(COPY ${STATIC_LIBS_DIR}/assimp/assimp-vc142-mt.dll DESTINATION ${CMAKE_BINARY_DIR}/Editor)
 file(COPY ${STATIC_LIBS_DIR}/openal/OpenAL32.dll DESTINATION ${CMAKE_BINARY_DIR}/Editor)
+file(COPY ${STATIC_LIBS_DIR}/SDL2/SDL2.dll DESTINATION ${CMAKE_BINARY_DIR}/Editor)
 
 target_link_libraries(Editor ${STATIC_LIBS_DIR}/SDL2/SDL2.lib)
 target_link_libraries(Editor ${STATIC_LIBS_DIR}/SDL2/SDL2main.lib)
