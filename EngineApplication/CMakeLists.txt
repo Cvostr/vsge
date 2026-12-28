@@ -30,6 +30,7 @@ IF (WIN32)
 set(STATIC_LIBS_DIR  ${CMAKE_SOURCE_DIR}/vendor/static-x64/win)
 #Static Libs linkage
 file(COPY ${STATIC_LIBS_DIR}/openal/OpenAL32.dll DESTINATION ${CMAKE_BINARY_DIR}/EngineApplication)
+file(COPY ${STATIC_LIBS_DIR}/SDL2/SDL2.dll DESTINATION ${CMAKE_BINARY_DIR}/EngineApplication)
 
 target_link_libraries(EngineApplication ${STATIC_LIBS_DIR}/SDL2/SDL2.lib)
 target_link_libraries(EngineApplication ${STATIC_LIBS_DIR}/SDL2/SDL2main.lib)
