@@ -174,9 +174,12 @@ void MonoScriptingLayer::ReleaseDomain()
 {
     if (_domain) {
         mono_domain_set(_root_domain, 0);
-        #ifndef __linux__
+        
+        // If you are debugging in Linux and getting "Real time event 35" there
+        // Its not a bug, it should work like that
+        // Just add "handle SIG35 SIG36 nostop noprint pass" to gdb command
         mono_domain_unload(_domain);
-        #endif
+
         _domain = nullptr;
     }
 
