@@ -116,7 +116,8 @@ namespace VSGE {
 		/// <param name="width">width of new window</param>
 		/// <param name="height">height of new window</param>
 		/// <param name="title">title of new window</param>
-		void CreateWindow(int32 width, int32 height, const std::string& title);
+		/// <returns>true on success, false on error</returns>
+		bool CreateWindow(int32 width, int32 height, const std::string& title);
 		/// <summary>
 		/// Close created window
 		/// </summary>

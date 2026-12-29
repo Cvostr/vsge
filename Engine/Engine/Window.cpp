@@ -104,7 +104,7 @@ int32 VSGE::Window::GetWindowPositionY() {
     return mWindowPosY; 
 }
 
-void VSGE::Window::CreateWindow(int32 width, int32 height, const std::string& title) {
+bool VSGE::Window::CreateWindow(int32 width, int32 height, const std::string& title) {
     mWindowWidth = width;
     mWindowHeight = height;
 
@@ -112,8 +112,23 @@ void VSGE::Window::CreateWindow(int32 width, int32 height, const std::string& ti
 
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_TIMER) != 0) //Trying to init SDL
     {
-        Logger::Log(LogType::LOG_TYPE_ERROR) << "Error opening window " << SDL_GetError() << "\n";
+        Logger::Log(LogType::LOG_TYPE_ERROR) << "SDL2 Initialization failed! Reason: " << SDL_GetError() << "\n";
+        return false;
     }
+
+    SDL_version compiled{};
+    SDL_version linked{};
+
+    SDL_VERSION(&compiled);
+    SDL_GetVersion(&linked);
+
+    Logger::Log(LogType::LOG_TYPE_DEBUG) << "SDL2 Initialized. Version: Headers: "
+        << (compiled.major) << "."
+        << (compiled.minor) << "."
+        << (compiled.patch) << ", Code: "
+        << (linked.major) << "."
+        << (linked.minor) << "."
+        << (linked.patch) << "\n";
 
     Application* app = Application::Get();
     ApplicationCreateInfo desc = app->GetDescription();
@@ -127,7 +142,14 @@ void VSGE::Window::CreateWindow(int32 width, int32 height, const std::string& ti
             winMode = SDL_WINDOW_VULKAN;
         
         mWindow = SDL_CreateWindow(title.c_str(), mWindowPosX, mWindowPosY, width, height, winMode); //Create window
+        if (mWindow == nullptr)
+        {
+            Logger::Log(LogType::LOG_TYPE_ERROR) << "Error opening window " << SDL_GetError() << "\n";
+            return false;
     }
+}
+
+    return true;
 }
 
 KeyCode GetKeyCode(int sdl_code) {
