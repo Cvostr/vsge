@@ -87,6 +87,7 @@ set(SRC_FILES
 				Graphics/Vulkan/Rendering/Postprocess/VulkanGammaCorrection.cpp
 				Graphics/Vulkan/Rendering/Postprocess/VulkanBloom.cpp
 				Graphics/Vulkan/Rendering/Postprocess/VulkanSSAO.cpp
+				Input/Gamepad.cpp
 				Input/Input.cpp
 				Input/InputLayer.cpp
 				Math/AABB.cpp

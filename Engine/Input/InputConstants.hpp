@@ -6,6 +6,42 @@ enum MouseButton {
 	MOUSE_BUTTON_RIGHT
 };
 
+enum GamepadButton {
+	INVALID_BUTTON = -1,
+	A = 0,		// PlayStation "Cross"
+	B,			// PlayStation "Circle"
+	X,			// PlayStation "Square"
+	Y,			// PlayStation "Triangle"
+	
+	DPAD_UP,
+	DPAD_DOWN,
+	DPAD_LEFT,
+	DPAD_RIGHT,
+
+	LEFT_SHOULDER,
+	RIGHT_SHOULDER,
+
+	LEFT_STICK,
+	RIGHT_STICK,
+
+	MENU,
+	BACK,
+	TOUCHPAD,		// PlayStation 4/5
+};
+
+enum GamepadAxis {
+	INVALID_AXIS = -1,
+
+	LEFT_STICK_X,
+	LEFT_STICK_Y,
+
+	RIGHT_STICK_X,
+	RIGHT_STICK_Y,
+
+	LEFT_TRIGGER,
+	RIGHT_TRIGGER
+};
+
 enum KeyCode {
 	KEY_CODE_A = 'a',
 	KEY_CODE_B = 'b',
