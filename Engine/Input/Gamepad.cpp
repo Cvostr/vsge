@@ -2,11 +2,17 @@
 
 using namespace VSGE;
 
-Gamepad::Gamepad() :
+Gamepad::Gamepad(const std::string& name) :
 	btnHold{},
-	axisValues{}
+	axisValues{},
+	name(name)
 {
 
+}
+
+const std::string& Gamepad::GetName() const
+{
+	return name;
 }
 
 void Gamepad::SetButtonHold(GamepadButton btn, bool hold)
@@ -17,7 +23,7 @@ void Gamepad::SetButtonHold(GamepadButton btn, bool hold)
 	btnHold[btn] = hold;
 }
 
-bool Gamepad::IsButtonHold(GamepadButton btn)
+bool Gamepad::IsButtonHold(GamepadButton btn) const
 {
 	if (btn < 0 || btn >= GAMEPAD_MAX_BUTTONS)
 		return false;
@@ -33,7 +39,7 @@ void Gamepad::SetAxisNormalizedValue(GamepadAxis axis, float value)
 	axisValues[axis] = value;
 }
 
-float Gamepad::GetAxisValue(GamepadAxis axis)
+float Gamepad::GetAxisValue(GamepadAxis axis) const
 {
 	if (axis < 0 || axis >= GAMEPAD_MAX_AXIS)
 		return 0;

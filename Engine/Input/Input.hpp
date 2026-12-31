@@ -2,7 +2,10 @@
 
 #include <Core/VarTypes/Base.hpp>
 #include <Math/Vec2.hpp>
+#include "Gamepad.hpp"
 #include "InputConstants.hpp"
+
+#include <vector>
 
 #define KEY_QUEUE_MAX_SIZE 10
 
@@ -48,6 +51,8 @@ namespace VSGE {
 
 		KeyCode* _hold_key_queue;
 		uint32 _hold_key_count;
+
+		std::vector<Gamepad*> _gamepads;
 	public:
 		Input();
 		~Input();
@@ -76,5 +81,8 @@ namespace VSGE {
 		void ClearMouseCursorDelta();
 		void UnsetPressedMouseButtons();
 		void ClearMouseScrollState();
+
+		void AddGamepad(Gamepad* gamepad);
+		void RemoveGamepad(Gamepad* gamepad);
 	};
 }

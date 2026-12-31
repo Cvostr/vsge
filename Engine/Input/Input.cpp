@@ -162,3 +162,14 @@ void Input::ClearMouseScrollState() {
 	_mouse_scroll_state.x = 0;
 	_mouse_scroll_state.y = 0;
 }
+
+void Input::AddGamepad(Gamepad* gamepad)
+{
+	_gamepads.push_back(gamepad);
+}
+
+void Input::RemoveGamepad(Gamepad* gamepad)
+{
+	auto it = std::remove(_gamepads.begin(), _gamepads.end(), gamepad);
+	_gamepads.erase(it, _gamepads.end());
+}
